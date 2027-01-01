@@ -51,7 +51,7 @@
     overflow: hidden;
   }
 
-  /* === PANTALLA DE BLOQUEO (ACCESO MAESTRO Y TOKENS SDK) === */
+  /* === PANTALLA DE BLOQUEO === */
   .lock-screen {
     position: fixed;
     inset: 0;
@@ -125,7 +125,7 @@
     min-height: 18px;
   }
 
-  /* === BARRA SUPERIOR (HUD CALIBRADO HASTA 8 DÍGITOS RAE) === */
+  /* === BARRA SUPERIOR (HUD) === */
   header {
     width: 100%;
     max-width: 520px;
@@ -167,6 +167,13 @@
     flex-direction: column;
     gap: 4px;
   }
+  .goal-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+  }
   .goal-text {
     font-size: clamp(0.74rem, 2.7vw, 0.86rem);
     font-weight: 800;
@@ -176,6 +183,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .b2b-badge {
+    display: none;
+    font-size: 0.64rem;
+    font-weight: 900;
+    padding: 1px 4px;
+    border-radius: 5px;
+    background: rgba(252, 196, 25, 0.18);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .b2b-badge.active { display: inline-block; }
   .goal-bar-bg {
     width: 100%;
     height: 5px;
@@ -214,7 +234,7 @@
     margin-right: 2px;
   }
 
-  /* === ZONA CENTRAL: TABLERO (67dvh) + PANEL DERECHO DE 5 MÓDULOS === */
+  /* === ZONA CENTRAL === */
   .play-area {
     flex: 1;
     width: 100%;
@@ -244,6 +264,11 @@
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .board-wrap.danger-zone {
+    border-color: var(--danger);
+    box-shadow: 0 0 18px rgba(250, 82, 82, 0.38);
   }
   canvas#boardCanvas {
     width: 100%;
@@ -315,28 +340,28 @@
     box-shadow: none;
   }
 
-  /* === CONTROLES TÁCTILES INFERIORES (CALIBRADOS AL PÍXEL) === */
+  /* === CONTROLES TÁCTILES INFERIORES (SIMETRÍA 36px/36px CON CLAMP RESPONSIVO) === */
   .touch-deck {
     width: 100%;
-    max-width: 520px;
+    max-width: 460px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    padding: 2px 6px 4px 14px;
+    gap: clamp(14px, 8.7vw, 36px);
+    padding: 2px clamp(6px, 2.4vw, 10px) 4px clamp(10px, 3.4vw, 14px);
     flex-shrink: 0;
   }
   .dpad-cluster {
     display: grid;
-    grid-template-columns: repeat(3, 52px);
+    grid-template-columns: repeat(3, clamp(48px, 14.07vw, 58px));
     grid-template-rows: repeat(2, 52px);
-    gap: 6px;
+    gap: clamp(4px, 1.45vw, 6px);
   }
   .action-cluster {
     display: grid;
-    grid-template-columns: 74px 48px;
+    grid-template-columns: clamp(64px, 17.96vw, 74px) clamp(44px, 11.65vw, 48px);
     grid-template-rows: 68px 46px;
-    column-gap: 20px;
+    column-gap: clamp(18px, 8.7vw, 36px);
     row-gap: 12px;
     align-items: center;
     justify-items: center;
@@ -363,7 +388,7 @@
     box-shadow: none;
   }
   .ctrl-btn.rotate-big {
-    width: 74px;
+    width: 100%;
     height: 68px;
     border-radius: 17px;
     font-size: 1.95rem;
@@ -371,13 +396,13 @@
     background: #2b303b;
   }
   .ctrl-btn.hard-drop {
-    width: 48px;
+    width: 100%;
     height: 48px;
     border-color: var(--accent);
     color: var(--accent);
   }
   .ctrl-btn.hold-btn {
-    width: 66px;
+    width: 90%;
     height: 46px;
   }
   .ctrl-btn.disabled-hold {
@@ -414,7 +439,7 @@
     text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
   }
   .modal-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
   .modal-desc { margin: 0; font-size: 0.94rem; color: #cbd5e1; line-height: 1.45; }
@@ -451,6 +476,63 @@
     font-weight: 800;
     cursor: pointer;
   }
+  .btn-danger {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--danger);
+    border-radius: 11px;
+    background: rgba(250, 82, 82, 0.12);
+    color: var(--danger);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* CUADRÍCULA SELECTOR DE NIVELES DESBLOQUEADOS */
+  .level-grid-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    text-align: left;
+  }
+  .level-grid-wrap.open { display: flex; }
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+  .lvl-tile {
+    background: #14161a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    color: #fff;
+  }
+  .lvl-tile.active-lvl {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+  }
+  .lvl-tile-num {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .lvl-tile-best {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
   .admin-section {
     background: #14161a;
     border: 1px solid var(--border);
@@ -519,7 +601,10 @@
   </div>
 
   <div class="goal-pill">
-    <div class="goal-text" id="goalText">LÍNEAS: 0 / 6</div>
+    <div class="goal-top-row">
+      <div class="goal-text" id="goalText">LÍNEAS: 0 / 6</div>
+      <span class="b2b-badge" id="b2bBadge">🔥 B2B</span>
+    </div>
     <div class="goal-bar-bg"><div class="goal-bar-fill" id="goalBar"></div></div>
   </div>
 
@@ -532,7 +617,7 @@
 <!-- ZONA DE JUEGO -->
 <main class="play-area">
   <div class="board-slot">
-    <div class="board-wrap">
+    <div class="board-wrap" id="boardWrap">
       <canvas id="boardCanvas"></canvas>
     </div>
   </div>
@@ -574,6 +659,13 @@
     <p class="modal-desc" id="modalDesc">Excelente trabajo.</p>
     <button class="btn-main" id="modalPrimaryBtn">Siguiente Nivel ▶</button>
     <button class="btn-sub" id="modalSecondaryBtn" style="display:none;">Reintentar Nivel 🔄</button>
+    <button class="btn-sub" id="modalSelectLvlBtn" style="display:none;">☰ Seleccionar Nivel</button>
+
+    <div class="level-grid-wrap" id="levelGridWrap">
+      <span class="admin-label" id="selectLvlHint">Niveles desbloqueados (Récord personal):</span>
+      <div class="level-grid" id="levelGrid"></div>
+    </div>
+
     <button class="btn-gold" id="modalBackupBtn" style="display:none;">Copiar Respaldo (BKP) 📋</button>
   </div>
 </div>
@@ -584,18 +676,19 @@
     <h2 class="modal-title">🛠️ Panel de Gestión</h2>
 
     <div class="admin-section">
-      <span class="admin-label">Generar Código de Invitado (SDK)</span>
+      <span class="admin-label">Generar Código Temporal de Acceso (SDK)</span>
       <div class="admin-row">
         <select class="admin-select" id="sdkDuration">
-          <option value="1">1 Día</option>
-          <option value="7">7 Días</option>
-          <option value="30">30 Días</option>
-          <option value="0">Permanente</option>
+          <option value="60">Válido por 60 segundos (1 min)</option>
+          <option value="90" selected>Válido por 90 segundos (1.5 min)</option>
+          <option value="120">Válido por 2 minutos</option>
+          <option value="180">Válido por 3 minutos</option>
         </select>
         <button class="btn-main" id="genSdkBtn" style="width:auto;padding:9px 14px;font-size:0.88rem;">Generar</button>
       </div>
       <div class="code-output" id="sdkOutput">SDK-...</div>
-      <button class="btn-sub" id="copySdkBtn" style="padding:8px;font-size:0.84rem;">Copiar Código SDK 📋</button>
+      <div id="sdkCountdown" style="font-size:0.82rem;font-weight:700;color:var(--accent);text-align:center;"></div>
+      <button class="btn-sub" id="copySdkBtn" style="padding:8px;font-size:0.84rem;">📲 Copiar mensaje para WhatsApp</button>
     </div>
 
     <div class="admin-section">
@@ -614,11 +707,17 @@
       </div>
     </div>
 
+    <div class="admin-section">
+      <span class="admin-label">Reinicio de Progreso</span>
+      <button class="btn-danger" id="resetAllBtn">Reiniciar Todo a Nivel 1 (0 pts) 🗑️</button>
+    </div>
+
     <button class="btn-sub" id="closeAdminBtn">Cerrar Panel ✖</button>
   </div>
 </div>
 
 <script>
+
 (() => {
   // === 1. DICCIONARIO TRILINGÜE (ES / EN / PT) ===
   const I18N = {
@@ -628,9 +727,9 @@
       lockPlaceholder: 'Clave o código SDK-...',
       unlockBtn: 'Desbloquear Juego ▶',
       restoreBtn: 'Restaurar Respaldo (BKP-...) 📥',
-      errInvalid: 'Clave o código inválido.',
-      errExpired: 'Este código de acceso ha expirado.',
+      errInvalid: 'Clave o código inválido o expirado.',
       level: 'NIVEL',
+      lvlShort: 'NV',
       lines: 'LÍNEAS',
       linesShort: 'LÍN',
       doubles: 'DOBLES',
@@ -638,7 +737,7 @@
       hold: 'RESERVA',
       stages: ['CIMIENTOS', 'ARQUITECTO', 'EXCAVADOR', 'ESTRATEGA', 'MAESTRO', 'GRAN MAESTRO'],
       winTitle: '🌟 ¡Nivel {n} Superado!',
-      winDesc: 'Etapa: <b>{s}</b><br>Puntaje acumulado: <b>{p}</b>',
+      winDesc: 'Etapa: <b>{s}</b><br>Puntaje del nivel: <b>{ls}</b> (Récord: <b>{lb}</b>)<br>Puntaje total: <b>{p}</b>',
       nextLvlBtn: 'Continuar al Nivel {n} ▶',
       repeatLvlBtn: 'Repetir Nivel {n} 🔄',
       copyBkpBtn: 'Copiar Respaldo (BKP) 📋',
@@ -650,7 +749,15 @@
       retryBtn: 'Reintentar Nivel {n} 🔄',
       loseTop: '¡Has superado el límite superior!',
       loseFull: '¡Tablero lleno! Inténtalo de nuevo.',
-      loseTime: '¡Se agotó el tiempo!'
+      loseTime: '¡Se agotó el tiempo!',
+      pauseTitle: '⏸ Juego en Pausa',
+      pauseDesc: 'Etapa: <b>{s}</b> · Nivel <b>{n}</b><br>Puntaje en curso: <b>{ls}</b> · Récord nivel: <b>{lb}</b>',
+      resumeBtn: '▶ Continuar Partida',
+      restartLvlBtn: '↻ Reiniciar Nivel {n}',
+      selectLvlBtn: '☰ Seleccionar Nivel',
+      selectLvlHint: 'Niveles desbloqueados (Récord personal):',
+      resetConfirm1: '¿Seguro que deseas reiniciar TODO tu progreso al Nivel 1 con 0 puntos?\n(Tu clave maestra seguirá activa).',
+      resetDone: '¡Progreso reiniciado al Nivel 1 con 0 puntos!'
     },
     en: {
       appTitle: 'Progressive Tetris',
@@ -658,9 +765,9 @@
       lockPlaceholder: 'Key or SDK-... code',
       unlockBtn: 'Unlock Game ▶',
       restoreBtn: 'Restore Backup (BKP-...) 📥',
-      errInvalid: 'Invalid key or access code.',
-      errExpired: 'This access code has expired.',
+      errInvalid: 'Invalid or expired key/code.',
       level: 'LEVEL',
+      lvlShort: 'LV',
       lines: 'LINES',
       linesShort: 'LNS',
       doubles: 'DOUBLES',
@@ -668,7 +775,7 @@
       hold: 'HOLD',
       stages: ['FOUNDATIONS', 'ARCHITECT', 'EXCAVATOR', 'STRATEGIST', 'MASTER', 'GRANDMASTER'],
       winTitle: '🌟 Level {n} Cleared!',
-      winDesc: 'Stage: <b>{s}</b><br>Total Score: <b>{p}</b>',
+      winDesc: 'Stage: <b>{s}</b><br>Level score: <b>{ls}</b> (Best: <b>{lb}</b>)<br>Total score: <b>{p}</b>',
       nextLvlBtn: 'Continue to Level {n} ▶',
       repeatLvlBtn: 'Replay Level {n} 🔄',
       copyBkpBtn: 'Copy Backup (BKP) 📋',
@@ -680,7 +787,15 @@
       retryBtn: 'Retry Level {n} 🔄',
       loseTop: 'You crossed the top limit!',
       loseFull: 'Board is full! Try again.',
-      loseTime: 'Time is up!'
+      loseTime: 'Time is up!',
+      pauseTitle: '⏸ Game Paused',
+      pauseDesc: 'Stage: <b>{s}</b> · Level <b>{n}</b><br>Current run: <b>{ls}</b> · Level best: <b>{lb}</b>',
+      resumeBtn: '▶ Resume Game',
+      restartLvlBtn: '↻ Restart Level {n}',
+      selectLvlBtn: '☰ Select Level',
+      selectLvlHint: 'Unlocked levels (Personal best):',
+      resetConfirm1: 'Are you sure you want to reset ALL progress to Level 1 with 0 points?\n(Your master key will remain active).',
+      resetDone: 'Progress reset to Level 1 with 0 points!'
     },
     pt: {
       appTitle: 'Tetris Progressivo',
@@ -688,9 +803,9 @@
       lockPlaceholder: 'Chave ou código SDK-...',
       unlockBtn: 'Desbloquear Jogo ▶',
       restoreBtn: 'Restaurar Backup (BKP-...) 📥',
-      errInvalid: 'Chave ou código inválido.',
-      errExpired: 'Este código de acesso expirou.',
+      errInvalid: 'Chave ou código inválido ou expirado.',
       level: 'NÍVEL',
+      lvlShort: 'NV',
       lines: 'LINHAS',
       linesShort: 'LIN',
       doubles: 'DUPLOS',
@@ -698,7 +813,7 @@
       hold: 'RESERVA',
       stages: ['ALICERCE', 'ARQUITETO', 'ESCAVADOR', 'ESTRATEGISTA', 'MESTRE', 'GRÃO-MESTRE'],
       winTitle: '🌟 Nível {n} Concluído!',
-      winDesc: 'Etapa: <b>{s}</b><br>Pontuação total: <b>{p}</b>',
+      winDesc: 'Etapa: <b>{s}</b><br>Pontos do nível: <b>{ls}</b> (Recorde: <b>{lb}</b>)<br>Pontuação total: <b>{p}</b>',
       nextLvlBtn: 'Continuar para o Nível {n} ▶',
       repeatLvlBtn: 'Repetir Nível {n} 🔄',
       copyBkpBtn: 'Copiar Backup (BKP) 📋',
@@ -710,7 +825,15 @@
       retryBtn: 'Tentar Nível {n} Novamente 🔄',
       loseTop: 'Você ultrapassou o limite superior!',
       loseFull: 'Tabuleiro cheio! Tente novamente.',
-      loseTime: 'O tempo acabou!'
+      loseTime: 'O tempo acabou!',
+      pauseTitle: '⏸ Jogo Pausado',
+      pauseDesc: 'Etapa: <b>{s}</b> · Nível <b>{n}</b><br>Pontos atuais: <b>{ls}</b> · Recorde nível: <b>{lb}</b>',
+      resumeBtn: '▶ Continuar Jogo',
+      restartLvlBtn: '↻ Reiniciar Nível {n}',
+      selectLvlBtn: '☰ Selecionar Nível',
+      selectLvlHint: 'Níveis desbloqueados (Recorde pessoal):',
+      resetConfirm1: 'Tem certeza de que deseja reiniciar TODO o seu progresso para o Nível 1 com 0 pontos?\n(Sua chave mestra permanecerá ativa).',
+      resetDone: 'Progresso reiniciado para o Nível 1 com 0 pontos!'
     }
   };
 
@@ -730,9 +853,53 @@
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
   }
 
-  // === 2. SEGURIDAD, TOKENS SDK-... Y RESPALDOS BKP-... ===
+  // === 2. MODELO A DE PUNTUACIÓN POR NIVEL (INICIO LIMPIO EN V2) ===
+  if (!localStorage.getItem('tetris_v2_clean')) {
+    localStorage.removeItem('tetris_pts');
+    localStorage.removeItem('tetris_max');
+    localStorage.removeItem('tetris_lvl');
+    localStorage.removeItem('tetris_max_lvl');
+    localStorage.removeItem('tetris_level_scores');
+    localStorage.setItem('tetris_v2_clean', '1');
+  }
+
+  let levelScores = {};
+  try {
+    const rawMap = localStorage.getItem('tetris_level_scores');
+    if (rawMap) levelScores = JSON.parse(rawMap) || {};
+  } catch (e) { levelScores = {}; }
+
+  let currentLevel = parseInt(localStorage.getItem('tetris_lvl')) || 1;
+  let maxUnlockedLevel = Math.max(currentLevel, parseInt(localStorage.getItem('tetris_max_lvl')) || 1);
+  let highScore = parseInt(localStorage.getItem('tetris_max')) || 0;
+  let levelScore = 0;
+
+  function getTotalBestScore() {
+    let sum = 0;
+    for (const k in levelScores) {
+      sum += (parseInt(levelScores[k], 10) || 0);
+    }
+    return sum;
+  }
+
+  function getDisplayedTotalScore() {
+    const baseTotal = getTotalBestScore();
+    const prevBest = levelScores[currentLevel] || 0;
+    const improvement = Math.max(0, levelScore - prevBest);
+    return baseTotal + improvement;
+  }
+
+  function saveLevelScoresMap() {
+    localStorage.setItem('tetris_level_scores', JSON.stringify(levelScores));
+  }
+
+  // === 3. SEGURIDAD, TOKENS DE ACTIVACIÓN ÚNICA (SDK-...) Y RESPALDOS BKP-... ===
   const MASTER_KEY = 'Sergio#9806';
+  const APP_URL = 'sergiohy26.github.io/tetris/';
   const SECRET_SALT = 'TETRIS_PRO_2026_SERGIO';
+  let lastGeneratedSDK = '';
+  let lastGeneratedSecs = 90;
+  let sdkCountdownTimer = null;
 
   function computeHash(str) {
     let h = 2166136261;
@@ -744,34 +911,69 @@
     return (h >>> 0).toString(36).toUpperCase();
   }
 
-  function generateSDKToken(days) {
-    const exp = days > 0 ? (Date.now() + days * 86400000) : 0;
+  function generateSDKToken(seconds) {
+    const expSec = Math.floor(Date.now() / 1000) + seconds;
     const nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const payload = `${exp}.${nonce}`;
+    const payload = `${expSec}.${nonce}`;
     const sig = computeHash(payload);
-    return `SDK-${btoa(payload).replace(/=/g, '')}-${sig}`;
+    return { token: `SDK-${btoa(payload).replace(/=/g, '')}-${sig}`, expSec };
+  }
+
+  function formatLockRemaining(ms) {
+    const totalSec = Math.ceil(ms / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (h > 0) return `${h}h ${m}m`;
+    if (m > 0) return `${m}m ${s}s`;
+    return `${s}s`;
   }
 
   function validateAccessInput(raw) {
     const val = (raw || '').trim();
     if (val === MASTER_KEY) {
+      localStorage.removeItem('tetris_fail_count');
+      localStorage.removeItem('tetris_lock_until');
       return { ok: true, role: 'master', exp: 0 };
     }
+
+    const lockUntil = parseInt(localStorage.getItem('tetris_lock_until') || '0', 10);
+    const now = Date.now();
+    if (lockUntil > now) {
+      return { ok: false, customErr: `⛔ Acceso bloqueado por seguridad. Intenta en ${formatLockRemaining(lockUntil - now)}.` };
+    }
+
     if (val.startsWith('SDK-')) {
       const parts = val.split('-');
-      if (parts.length !== 3) return { ok: false, err: 'errInvalid' };
-      try {
-        const payload = atob(parts[1]);
-        const sig = computeHash(payload);
-        if (sig !== parts[2]) return { ok: false, err: 'errInvalid' };
-        const exp = parseInt(payload.split('.')[0], 10);
-        if (exp > 0 && Date.now() > exp) return { ok: false, err: 'errExpired' };
-        return { ok: true, role: 'guest', exp };
-      } catch (e) {
-        return { ok: false, err: 'errInvalid' };
+      if (parts.length === 3) {
+        try {
+          const payload = atob(parts[1]);
+          const sig = computeHash(payload);
+          if (sig === parts[2]) {
+            const expSec = parseInt(payload.split('.')[0], 10);
+            const nowSec = Math.floor(now / 1000);
+            if (!isNaN(expSec) && nowSec <= expSec) {
+              localStorage.removeItem('tetris_fail_count');
+              localStorage.removeItem('tetris_lock_until');
+              return { ok: true, role: 'guest', exp: 0 };
+            }
+          }
+        } catch (e) {}
       }
     }
-    return { ok: false, err: 'errInvalid' };
+
+    let fails = parseInt(localStorage.getItem('tetris_fail_count') || '0', 10) + 1;
+    localStorage.setItem('tetris_fail_count', fails);
+    if (fails >= 3) {
+      let strikes = parseInt(localStorage.getItem('tetris_lock_strikes') || '0', 10) + 1;
+      localStorage.setItem('tetris_lock_strikes', strikes);
+      localStorage.setItem('tetris_fail_count', '0');
+      const hours = strikes === 1 ? 1 : (strikes === 2 ? 6 : 24);
+      localStorage.setItem('tetris_lock_until', now + hours * 3600000);
+      return { ok: false, customErr: `⛔ Acceso bloqueado por seguridad. Intenta en ${hours}h.` };
+    }
+
+    return { ok: false, customErr: `${t('errInvalid')} (${fails}/3)` };
   }
 
   function checkSavedSession() {
@@ -779,20 +981,24 @@
     if (!saved) return false;
     try {
       const data = JSON.parse(saved);
-      if (data.role === 'master') return true;
-      if (data.role === 'guest') {
-        if (data.exp === 0 || Date.now() <= data.exp) return true;
-        localStorage.removeItem('tetris_auth');
-      }
+      if (data.role === 'master' || data.role === 'guest') return true;
     } catch (e) {}
     return false;
+  }
+
+  function isOwnerSession() {
+    try {
+      const data = JSON.parse(localStorage.getItem('tetris_auth') || '{}');
+      return data.role === 'master';
+    } catch (e) { return false; }
   }
 
   function exportBackupCode() {
     const state = {
       l: currentLevel,
+      u: maxUnlockedLevel,
       m: highScore,
-      s: score
+      ls: levelScores
     };
     const json = JSON.stringify(state);
     const sig = computeHash(json);
@@ -810,18 +1016,22 @@
       const st = JSON.parse(json);
       if (typeof st.l === 'number' && st.l >= 1) {
         currentLevel = st.l;
-        highScore = Math.max(highScore, st.m || 0);
-        score = st.s || 0;
+        maxUnlockedLevel = Math.max(currentLevel, st.u || st.l);
+        if (st.ls && typeof st.ls === 'object') {
+          levelScores = st.ls;
+          saveLevelScoresMap();
+        }
+        highScore = Math.max(highScore, st.m || 0, getTotalBestScore());
         localStorage.setItem('tetris_lvl', currentLevel);
+        localStorage.setItem('tetris_max_lvl', maxUnlockedLevel);
         localStorage.setItem('tetris_max', highScore);
-        localStorage.setItem('tetris_pts', score);
         return true;
       }
     } catch (e) {}
     return false;
   }
 
-  // === 3. PIEZAS Y ROTACIÓN SRS ===
+  // === 4. PIEZAS Y ROTACIÓN SRS ===
   const COLS = 10, ROWS = 20;
   const SHAPES = {
     I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
@@ -860,54 +1070,90 @@
     '0>3': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]]
   };
 
-  // === 4. AUDIO SINTETIZADO (WEB AUDIO API) ===
+  // === 5. AUDIO SINTETIZADO CALIBRADO (COMPRESOR MAESTRO + ESCALA DE LÍNEAS) ===
   let audioCtx = null;
+  let masterComp = null;
   let soundEnabled = localStorage.getItem('tetris_sfx') !== '0';
 
-  function playTone(freq, type = 'sine', duration = 0.08, vol = 0.15, slideTo = null) {
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterComp = audioCtx.createDynamicsCompressor();
+      masterComp.threshold.setValueAtTime(-16, audioCtx.currentTime);
+      masterComp.knee.setValueAtTime(18, audioCtx.currentTime);
+      masterComp.ratio.setValueAtTime(6, audioCtx.currentTime);
+      masterComp.attack.setValueAtTime(0.004, audioCtx.currentTime);
+      masterComp.release.setValueAtTime(0.12, audioCtx.currentTime);
+      masterComp.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playTone(freq, type = 'triangle', duration = 0.08, vol = 0.2, slideTo = null, delay = 0) {
     if (!soundEnabled) return;
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      ensureAudio();
+      const startAt = audioCtx.currentTime + delay;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.frequency.setValueAtTime(freq, startAt);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, startAt + duration);
+      }
+      gain.gain.setValueAtTime(0.001, startAt);
+      gain.gain.linearRampToValueAtTime(vol, startAt + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      gain.connect(masterComp);
+      osc.start(startAt);
+      osc.stop(startAt + duration + 0.01);
     } catch (e) {}
   }
 
   const SFX = {
-    move: () => playTone(260, 'triangle', 0.035, 0.08),
-    rotate: () => playTone(420, 'sine', 0.06, 0.12, 560),
-    drop: () => playTone(150, 'sine', 0.09, 0.18, 70),
-    hold: () => playTone(330, 'triangle', 0.07, 0.12, 440),
-    clear: (lines, combo) => {
-      const base = 380 + (combo * 45);
-      playTone(base, 'triangle', 0.14, 0.2, base * 1.4);
-      if (lines === 4) {
-        setTimeout(() => playTone(base * 1.5, 'sine', 0.24, 0.25, base * 2), 90);
+    move: () => playTone(340, 'triangle', 0.035, 0.14),
+    softDrop: () => playTone(240, 'triangle', 0.025, 0.12),
+    rotate: () => playTone(460, 'triangle', 0.065, 0.22, 620),
+    drop: () => {
+      playTone(520, 'triangle', 0.025, 0.18);
+      playTone(260, 'triangle', 0.10, 0.28, 125);
+    },
+    hold: () => playTone(390, 'triangle', 0.08, 0.18, 520),
+    clear: (lines, combo, isB2B) => {
+      const pitchShift = Math.min(180, Math.max(0, combo) * 28);
+      if (lines === 1) {
+        playTone(523 + pitchShift, 'triangle', 0.14, 0.26, 587 + pitchShift);
+      } else if (lines === 2) {
+        playTone(523 + pitchShift, 'triangle', 0.11, 0.28, null, 0);
+        playTone(659 + pitchShift, 'triangle', 0.13, 0.28, null, 0.075);
+      } else if (lines === 3) {
+        playTone(523 + pitchShift, 'triangle', 0.10, 0.30, null, 0);
+        playTone(659 + pitchShift, 'triangle', 0.10, 0.30, null, 0.065);
+        playTone(784 + pitchShift, 'triangle', 0.15, 0.31, null, 0.13);
+      } else if (lines >= 4) {
+        playTone(523 + pitchShift, 'triangle', 0.10, 0.32, null, 0);
+        playTone(659 + pitchShift, 'triangle', 0.10, 0.32, null, 0.06);
+        playTone(784 + pitchShift, 'triangle', 0.10, 0.33, null, 0.12);
+        playTone(1046 + pitchShift, 'triangle', 0.22, 0.35, null, 0.18);
+        if (isB2B) {
+          playTone(1318 + pitchShift, 'sine', 0.20, 0.24, null, 0.25);
+        }
       }
     },
     win: () => {
       [523, 659, 784, 1046].forEach((f, i) => {
-        setTimeout(() => playTone(f, 'triangle', 0.18, 0.2), i * 90);
+        playTone(f, 'triangle', 0.18, 0.28, null, i * 0.09);
       });
     },
     lose: () => {
-      [300, 240, 180].forEach((f, i) => {
-        setTimeout(() => playTone(f, 'sawtooth', 0.2, 0.15), i * 120);
+      [330, 277, 220].forEach((f, i) => {
+        playTone(f, 'triangle', 0.20, 0.26, null, i * 0.12);
       });
     }
   };
 
-  // === 5. PROGRESIÓN DE 6 ETAPAS (20 NIVELES CADA UNA) ===
+  // === 6. PROGRESIÓN DE 6 ETAPAS (20 NIVELES CADA UNA) ===
   const STAGE_NUMS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
   function getLevelConfig(lvl) {
@@ -967,11 +1213,7 @@
     };
   }
 
-  // === 6. ESTADO DEL JUEGO ===
-  let currentLevel = parseInt(localStorage.getItem('tetris_lvl')) || 1;
-  let highScore = parseInt(localStorage.getItem('tetris_max')) || 0;
-  let score = parseInt(localStorage.getItem('tetris_pts')) || 0;
-  let levelStartScore = score;
+  // === 7. ESTADO DEL JUEGO ===
   let board = [];
   let bag = [];
   let active = null;
@@ -990,6 +1232,8 @@
   let paused = !unlocked;
   let gameOver = false;
   let floatingTexts = [];
+  let flashRows = [];
+  let flashTimer = 0;
 
   let dropAccumulator = 0;
   let lockTimer = 0;
@@ -1008,7 +1252,7 @@
   const ICON_PAUSE = '||';
   const ICON_PLAY = '\u25B6\uFE0E';
 
-  // === 7. CANVAS NÍTIDO ===
+  // === 8. CANVAS NÍTIDO ===
   const boardCanvas = document.getElementById('boardCanvas');
   const ctx = boardCanvas.getContext('2d');
   const nextCanvas = document.getElementById('nextCanvas');
@@ -1035,7 +1279,7 @@
   }
   window.addEventListener('resize', resizeCanvases);
 
-  // === 8. LÓGICA DE PIEZAS Y TABLERO ===
+  // === 9. LÓGICA DE PIEZAS Y TABLERO ===
   function refillBag() {
     const arr = [...PIECE_KEYS];
     for (let i = arr.length - 1; i > 0; i--) {
@@ -1153,7 +1397,7 @@
     if (!active || paused || gameOver) return;
     const targetY = getGhostY();
     const dropped = Math.max(0, targetY - active.y);
-    score += dropped * 2;
+    levelScore += dropped * 2;
     active.y = targetY;
     SFX.drop();
     lockPiece();
@@ -1176,6 +1420,17 @@
     updateSidePanels();
   }
 
+  function updateDangerState() {
+    let danger = false;
+    for (let r = 0; r < 5; r++) {
+      if (board[r] && board[r].some(cell => cell !== null)) {
+        danger = true;
+        break;
+      }
+    }
+    document.getElementById('boardWrap').classList.toggle('danger-zone', danger);
+  }
+
   function lockPiece() {
     for (let r = 0; r < active.matrix.length; r++) {
       for (let c = 0; c < active.matrix[r].length; c++) {
@@ -1190,27 +1445,38 @@
       }
     }
 
-    let cleared = 0;
-    for (let r = ROWS - 1; r >= 0; r--) {
+    const fullRowIndices = [];
+    for (let r = 0; r < ROWS; r++) {
       if (board[r].every(cell => cell !== null)) {
-        board.splice(r, 1);
-        board.unshift(Array(COLS).fill(null));
-        cleared++;
-        r++;
+        fullRowIndices.push(r);
       }
     }
 
+    const cleared = fullRowIndices.length;
     if (cleared > 0) {
+      flashRows = [...fullRowIndices];
+      flashTimer = 95;
+
+      for (let r = ROWS - 1; r >= 0; r--) {
+        if (board[r].every(cell => cell !== null)) {
+          board.splice(r, 1);
+          board.unshift(Array(COLS).fill(null));
+          r++;
+        }
+      }
+
       comboCount++;
       linesCleared += cleared;
       const basePts = [0, 100, 300, 500, 800][cleared] * currentLevel;
       let bonus = 0;
       let label = cleared === 4 ? '¡TETRIS!' : (cleared === 3 ? 'TRIPLE' : (cleared === 2 ? 'DOBLE' : ''));
+      let isB2BNow = false;
 
       if (cleared === 4) {
         if (backToBack) {
           bonus += Math.round(basePts * 0.5);
           label = '¡B2B TETRIS!';
+          isB2BNow = true;
         }
         backToBack = true;
       } else {
@@ -1223,9 +1489,9 @@
       }
 
       const gained = basePts + bonus;
-      score += gained;
+      levelScore += gained;
       if (label) addFloatingText(`${label} +${formatScore(gained)}`);
-      SFX.clear(cleared, comboCount);
+      SFX.clear(cleared, comboCount, isB2BNow);
 
       if (levelCfg.type === 'doubles' && cleared >= 2) specialCount++;
       if (levelCfg.type === 'tetris' && cleared === 4) specialCount++;
@@ -1233,11 +1499,13 @@
       comboCount = -1;
     }
 
-    if (score > highScore) {
-      highScore = score;
+    updateDangerState();
+
+    const liveTotal = getDisplayedTotalScore();
+    if (liveTotal > highScore) {
+      highScore = liveTotal;
       localStorage.setItem('tetris_max', highScore);
     }
-    localStorage.setItem('tetris_pts', score);
 
     updateHUD();
 
@@ -1256,6 +1524,10 @@
     if (levelCfg.type === 'doubles' || levelCfg.type === 'tetris') {
       return specialCount >= levelCfg.targetSpecial && linesCleared >= levelCfg.targetLines;
     }
+    if (levelCfg.type === 'excavate') {
+      const hasGarbageLeft = board.some(row => row.includes('G'));
+      return !hasGarbageLeft && linesCleared >= levelCfg.targetLines;
+    }
     return linesCleared >= levelCfg.targetLines;
   }
 
@@ -1263,16 +1535,26 @@
     floatingTexts.push({ text, y: 0.45, alpha: 1.0 });
   }
 
-  // === 9. FLUJO DE NIVELES ===
+  function resetInputFlags() {
+    moveDir = 0;
+    dasTimer = 0;
+    arrTimer = 0;
+    softDropActive = false;
+    softDropTimer = 0;
+    document.querySelectorAll('.ctrl-btn.pressed').forEach(b => b.classList.remove('pressed'));
+  }
+
+  // === 10. FLUJO DE NIVELES ===
   function startLevel(lvl) {
     currentLevel = lvl;
-    levelStartScore = score;
+    levelScore = 0;
     localStorage.setItem('tetris_lvl', currentLevel);
-    localStorage.setItem('tetris_pts', score);
     levelCfg = getLevelConfig(currentLevel);
 
+    resetInputFlags();
     board = createEmptyBoard();
     if (levelCfg.garbageRows > 0) addGarbageRows(levelCfg.garbageRows);
+    updateDangerState();
 
     bag = [];
     refillBag();
@@ -1286,20 +1568,45 @@
     paused = !unlocked;
     gameOver = false;
     floatingTexts = [];
+    flashRows = [];
+    flashTimer = 0;
 
     nextPieceType = pullFromBag();
     spawnPiece(pullFromBag());
 
-    document.getElementById('gameModal').classList.remove('show');
-    document.getElementById('pauseBtn').textContent = ICON_PAUSE;
+    closeGameModal();
     applyLanguageUI();
     updateSidePanels();
   }
 
+  function closeGameModal() {
+    document.getElementById('gameModal').classList.remove('show');
+    document.getElementById('levelGridWrap').classList.remove('open');
+    document.getElementById('pauseBtn').textContent = paused ? ICON_PLAY : ICON_PAUSE;
+  }
+
   function triggerWin() {
     gameOver = true;
+    resetInputFlags();
+
+    const prevBest = levelScores[currentLevel] || 0;
+    if (levelScore > prevBest) {
+      levelScores[currentLevel] = levelScore;
+      saveLevelScoresMap();
+    }
+
+    const totalNow = getTotalBestScore();
+    if (totalNow > highScore) {
+      highScore = totalNow;
+      localStorage.setItem('tetris_max', highScore);
+    }
+
+    if (currentLevel + 1 > maxUnlockedLevel) {
+      maxUnlockedLevel = currentLevel + 1;
+      localStorage.setItem('tetris_max_lvl', maxUnlockedLevel);
+    }
     localStorage.setItem('tetris_lvl', currentLevel + 1);
-    localStorage.setItem('tetris_pts', score);
+    updateHUD();
     SFX.win();
 
     const modal = document.getElementById('gameModal');
@@ -1307,10 +1614,13 @@
     document.getElementById('modalTitle').textContent = t('winTitle').replace('{n}', currentLevel);
     document.getElementById('modalDesc').innerHTML = t('winDesc')
       .replace('{s}', stageFull)
-      .replace('{p}', formatScore(score));
+      .replace('{ls}', formatScore(levelScore))
+      .replace('{lb}', formatScore(levelScores[currentLevel] || levelScore))
+      .replace('{p}', formatScore(totalNow));
 
     const btn1 = document.getElementById('modalPrimaryBtn');
     const btn2 = document.getElementById('modalSecondaryBtn');
+    const btnSel = document.getElementById('modalSelectLvlBtn');
     const btnBkp = document.getElementById('modalBackupBtn');
 
     btn1.textContent = t('nextLvlBtn').replace('{n}', currentLevel + 1);
@@ -1318,7 +1628,10 @@
 
     btn2.style.display = 'block';
     btn2.textContent = t('repeatLvlBtn').replace('{n}', currentLevel);
-    btn2.onclick = () => { score = levelStartScore; startLevel(currentLevel); };
+    btn2.onclick = () => startLevel(currentLevel);
+
+    btnSel.style.display = 'none';
+    document.getElementById('levelGridWrap').classList.remove('open');
 
     btnBkp.style.display = 'block';
     btnBkp.textContent = t('copyBkpBtn');
@@ -1334,24 +1647,83 @@
 
   function triggerLose(reasonKey) {
     gameOver = true;
+    resetInputFlags();
     SFX.lose();
     const modal = document.getElementById('gameModal');
     document.getElementById('modalTitle').textContent = t('loseTitle');
-    document.getElementById('modalDesc').innerHTML = `${t(reasonKey)}<br>PTS: <b>${formatScore(score)}</b>`;
+    document.getElementById('modalDesc').innerHTML = `${t(reasonKey)}<br>PTS: <b>${formatScore(getTotalBestScore())}</b>`;
 
     const btn1 = document.getElementById('modalPrimaryBtn');
     const btn2 = document.getElementById('modalSecondaryBtn');
+    const btnSel = document.getElementById('modalSelectLvlBtn');
     const btnBkp = document.getElementById('modalBackupBtn');
 
     btn1.textContent = t('retryBtn').replace('{n}', currentLevel);
-    btn1.onclick = () => { score = levelStartScore; startLevel(currentLevel); };
+    btn1.onclick = () => startLevel(currentLevel);
 
     btn2.style.display = 'none';
+    btnSel.style.display = 'none';
+    document.getElementById('levelGridWrap').classList.remove('open');
     btnBkp.style.display = 'none';
     modal.classList.add('show');
   }
 
-  // === 10. INTERFAZ E IDIOMAS ===
+  function renderUnlockedLevelGrid() {
+    const grid = document.getElementById('levelGrid');
+    grid.innerHTML = '';
+    for (let lvl = 1; lvl <= maxUnlockedLevel; lvl++) {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'lvl-tile' + (lvl === currentLevel ? ' active-lvl' : '');
+      const best = levelScores[lvl] || 0;
+      tile.innerHTML = `<span class="lvl-tile-num">${t('lvlShort')} ${lvl}</span><span class="lvl-tile-best">${formatScore(best)}</span>`;
+      tile.onclick = () => startLevel(lvl);
+      grid.appendChild(tile);
+    }
+  }
+
+  function openPauseModal() {
+    const modal = document.getElementById('gameModal');
+    const stageFull = `${levelCfg.stageNum} · ${t('stages')[levelCfg.stageIdx]}`;
+    const lvlBest = levelScores[currentLevel] || 0;
+
+    document.getElementById('modalTitle').textContent = t('pauseTitle');
+    document.getElementById('modalDesc').innerHTML = t('pauseDesc')
+      .replace('{s}', stageFull)
+      .replace('{n}', currentLevel)
+      .replace('{ls}', formatScore(levelScore))
+      .replace('{lb}', formatScore(lvlBest));
+
+    const btn1 = document.getElementById('modalPrimaryBtn');
+    const btn2 = document.getElementById('modalSecondaryBtn');
+    const btnSel = document.getElementById('modalSelectLvlBtn');
+    const btnBkp = document.getElementById('modalBackupBtn');
+    const gridWrap = document.getElementById('levelGridWrap');
+
+    btn1.textContent = t('resumeBtn');
+    btn1.onclick = () => {
+      paused = false;
+      closeGameModal();
+    };
+
+    btn2.style.display = 'block';
+    btn2.textContent = t('restartLvlBtn').replace('{n}', currentLevel);
+    btn2.onclick = () => startLevel(currentLevel);
+
+    btnSel.style.display = 'block';
+    btnSel.textContent = t('selectLvlBtn');
+    document.getElementById('selectLvlHint').textContent = t('selectLvlHint');
+    gridWrap.classList.remove('open');
+    btnSel.onclick = () => {
+      renderUnlockedLevelGrid();
+      gridWrap.classList.toggle('open');
+    };
+
+    btnBkp.style.display = 'none';
+    modal.classList.add('show');
+  }
+
+  // === 11. INTERFAZ E IDIOMAS ===
   function applyLanguageUI() {
     document.documentElement.lang = currentLang;
     const langTag = `🌐 ${currentLang.toUpperCase()}`;
@@ -1372,8 +1744,9 @@
     const stageName = t('stages')[levelCfg.stageIdx];
     document.getElementById('stageLabel').textContent = `${levelCfg.stageNum} · ${stageName}`;
     document.getElementById('levelLabel').textContent = `${t('level')} ${currentLevel}`;
-    document.getElementById('ptsLabel').innerHTML = `<span class="score-lbl">PTS:</span>${formatScore(score)}`;
+    document.getElementById('ptsLabel').innerHTML = `<span class="score-lbl">PTS:</span>${formatScore(getDisplayedTotalScore())}`;
     document.getElementById('maxLabel').innerHTML = `<span class="score-lbl">MAX:</span>${formatScore(highScore)}`;
+    document.getElementById('b2bBadge').classList.toggle('active', backToBack);
 
     let goalStr = '';
     let pct = 0;
@@ -1408,7 +1781,7 @@
     cCtx.clearRect(0, 0, w, h);
     if (!type) return;
     const m = SHAPES[type];
-    const size = 12;
+    const size = type === 'I' ? 11 : (type === 'O' ? 14 : 13);
     let minR = 4, maxR = 0, minC = 4, maxC = 0;
     for (let r = 0; r < m.length; r++) {
       for (let c = 0; c < m[r].length; c++) {
@@ -1435,7 +1808,7 @@
     }
   }
 
-  // === 11. RENDERIZADO A 60 FPS ===
+  // === 12. RENDERIZADO A 60 FPS ===
   function render() {
     const w = boardCanvas.clientWidth;
     const h = boardCanvas.clientHeight;
@@ -1455,23 +1828,60 @@
 
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
-        if (board[r] && board[r][c]) drawBlock(c, r, cellW, cellH, COLORS[board[r][c]], false);
+        if (board[r] && board[r][c]) drawBlock(c, r, cellW, cellH, COLORS[board[r][c]], false, 1);
       }
+    }
+
+    if (flashTimer > 0 && flashRows.length > 0) {
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 250, 220, ${(flashTimer / 95) * 0.55})`;
+      for (const fr of flashRows) {
+        ctx.fillRect(0, fr * cellH, w, cellH);
+      }
+      ctx.restore();
     }
 
     if (active && !gameOver) {
       const gy = getGhostY();
+      let minCol = COLS, maxCol = -1, topRow = ROWS;
       for (let r = 0; r < active.matrix.length; r++) {
         for (let c = 0; c < active.matrix[r].length; c++) {
-          if (active.matrix[r][c] && gy + r >= 0) {
-            drawBlock(active.x + c, gy + r, cellW, cellH, COLORS[active.type], true);
+          if (active.matrix[r][c]) {
+            minCol = Math.min(minCol, active.x + c);
+            maxCol = Math.max(maxCol, active.x + c);
+            topRow = Math.min(topRow, active.y + r);
           }
         }
       }
+
+      if (gy > active.y && minCol <= maxCol) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.lineWidth = 1;
+        const leftX = minCol * cellW + 1;
+        const rightX = (maxCol + 1) * cellW - 1;
+        const startY = Math.max(0, (topRow + 1) * cellH);
+        const endY = (gy + 1) * cellH;
+        ctx.beginPath();
+        ctx.moveTo(leftX, startY); ctx.lineTo(leftX, endY);
+        ctx.moveTo(rightX, startY); ctx.lineTo(rightX, endY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let r = 0; r < active.matrix.length; r++) {
+        for (let c = 0; c < active.matrix[r].length; c++) {
+          if (active.matrix[r][c] && gy + r >= 0) {
+            drawBlock(active.x + c, gy + r, cellW, cellH, COLORS[active.type], true, 1);
+          }
+        }
+      }
+
+      const lockRatio = lockTimer > 0 ? Math.max(0.58, 1 - (lockTimer / LOCK_DELAY_MS) * 0.42) : 1;
       for (let r = 0; r < active.matrix.length; r++) {
         for (let c = 0; c < active.matrix[r].length; c++) {
           if (active.matrix[r][c] && active.y + r >= 0) {
-            drawBlock(active.x + c, active.y + r, cellW, cellH, COLORS[active.type], false);
+            drawBlock(active.x + c, active.y + r, cellW, cellH, COLORS[active.type], false, lockRatio);
           }
         }
       }
@@ -1492,7 +1902,7 @@
     }
   }
 
-  function drawBlock(c, r, cw, ch, color, isGhost) {
+  function drawBlock(c, r, cw, ch, color, isGhost, alphaMult = 1) {
     const pad = 1.2;
     const x = c * cw + pad;
     const y = r * ch + pad;
@@ -1510,20 +1920,28 @@
       ctx.stroke();
       ctx.restore();
     } else {
+      ctx.save();
+      ctx.globalAlpha = alphaMult;
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.roundRect(x, y, bw, bh, 4);
       ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       ctx.fillRect(x + 2, y + 1, bw - 4, 3);
+      ctx.restore();
     }
   }
 
-  // === 12. BUCLE PRINCIPAL ===
+  // === 13. BUCLE PRINCIPAL ===
   let lastTime = performance.now();
   function gameLoop(now) {
     const dt = Math.min(now - lastTime, 100);
     lastTime = now;
+
+    if (flashTimer > 0) {
+      flashTimer = Math.max(0, flashTimer - dt);
+      if (flashTimer === 0) flashRows = [];
+    }
 
     if (unlocked && !paused && !gameOver && active) {
       if (levelCfg.type === 'timed') {
@@ -1554,8 +1972,9 @@
           softDropTimer -= 45;
           if (!collides(active.matrix, active.x, active.y + 1)) {
             active.y++;
-            score += 1;
+            levelScore += 1;
             dropAccumulator = 0;
+            SFX.softDrop();
           }
         }
       }
@@ -1582,7 +2001,7 @@
     requestAnimationFrame(gameLoop);
   }
 
-  // === 13. CONTROLES, BLOQUEO Y PANEL OCULTO (7 TOQUES) ===
+  // === 14. CONTROLES, BLOQUEO Y PANEL OCULTO (7 TOQUES) ===
   function bindHoldButton(btnId, onStart, onEnd) {
     const el = document.getElementById(btnId);
     el.addEventListener('pointerdown', e => {
@@ -1617,7 +2036,7 @@
     else if (e.key === 'z' || e.key === 'Z') tryRotate(-1);
     else if (e.key === ' ') { e.preventDefault(); hardDrop(); }
     else if (e.key === 'c' || e.key === 'C' || e.key === 'Shift') useHold();
-    else if (e.key === 'p' || e.key === 'P') togglePause();
+    else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') togglePause(true);
   });
 
   document.addEventListener('keyup', e => {
@@ -1639,14 +2058,21 @@
     soundEnabled = !soundEnabled;
     localStorage.setItem('tetris_sfx', soundEnabled ? '1' : '0');
     document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) SFX.move();
   };
 
-  function togglePause() {
+  function togglePause(showModal = true) {
     if (!unlocked || gameOver) return;
+    resetInputFlags();
     paused = !paused;
     document.getElementById('pauseBtn').textContent = paused ? ICON_PLAY : ICON_PAUSE;
+    if (paused && showModal) {
+      openPauseModal();
+    } else if (!paused) {
+      closeGameModal();
+    }
   }
-  document.getElementById('pauseBtn').onclick = togglePause;
+  document.getElementById('pauseBtn').onclick = () => togglePause(true);
 
   // Desbloqueo
   function attemptUnlock() {
@@ -1660,7 +2086,7 @@
       startLevel(currentLevel);
       requestWakeLock();
     } else {
-      document.getElementById('lockError').textContent = t(res.err);
+      document.getElementById('lockError').textContent = res.customErr || t(res.err);
     }
   }
   document.getElementById('unlockBtn').onclick = attemptUnlock;
@@ -1678,29 +2104,58 @@
     }
   };
 
-  // Disparador oculto de 7 toques en Etapa/Nivel
+  // Disparador oculto de 7 toques en Etapa/Nivel (solo propietario)
   let adminTaps = 0;
   let adminTapTimer = null;
   document.getElementById('adminTrigger').onclick = () => {
+    if (!isOwnerSession()) return;
     adminTaps++;
     clearTimeout(adminTapTimer);
     adminTapTimer = setTimeout(() => { adminTaps = 0; }, 2200);
     if (adminTaps >= 7) {
       adminTaps = 0;
-      if (!paused && !gameOver) togglePause();
+      if (!paused && !gameOver) togglePause(false);
       document.getElementById('jumpLvlInput').value = currentLevel;
       document.getElementById('adminModal').classList.add('show');
     }
   };
 
-  document.getElementById('genSdkBtn').onclick = () => {
-    const days = parseInt(document.getElementById('sdkDuration').value, 10);
-    document.getElementById('sdkOutput').textContent = generateSDKToken(days);
-  };
+  function buildNewSDK() {
+    const secs = parseInt(document.getElementById('sdkDuration').value, 10);
+    lastGeneratedSecs = secs;
+    const { token, expSec } = generateSDKToken(secs);
+    lastGeneratedSDK = token;
+    document.getElementById('sdkOutput').textContent = token;
+
+    if (sdkCountdownTimer) clearInterval(sdkCountdownTimer);
+    const box = document.getElementById('sdkCountdown');
+    const tick = () => {
+      const rem = expSec - Math.floor(Date.now() / 1000);
+      if (rem <= 0) {
+        box.textContent = '⚠️ Código expirado. Genera uno nuevo.';
+        box.style.color = 'var(--danger)';
+        clearInterval(sdkCountdownTimer);
+      } else {
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        box.textContent = `⏳ Expira en: ${m}:${s}`;
+        box.style.color = 'var(--success)';
+      }
+    };
+    tick();
+    sdkCountdownTimer = setInterval(tick, 1000);
+  }
+
+  document.getElementById('genSdkBtn').onclick = buildNewSDK;
   document.getElementById('copySdkBtn').onclick = () => {
-    const txt = document.getElementById('sdkOutput').textContent;
-    if (txt.startsWith('SDK-')) navigator.clipboard?.writeText(txt);
+    if (!lastGeneratedSDK) buildNewSDK();
+    const msg = `🧱 *Tetris Progresivo*\nAquí tienes tu acceso exclusivo. Entra ahora mismo al siguiente enlace e ingresa tu código (válido por ${lastGeneratedSecs} segundos):\n\n🔗 Link: ${APP_URL}\n🔑 Código: *${lastGeneratedSDK}*`;
+    navigator.clipboard?.writeText(msg);
+    const btn = document.getElementById('copySdkBtn');
+    btn.textContent = '✅ ¡Mensaje copiado para WhatsApp!';
+    setTimeout(() => { btn.textContent = '📲 Copiar mensaje para WhatsApp'; }, 2000);
   };
+
   document.getElementById('exportBkpBtn').onclick = () => {
     const code = exportBackupCode();
     navigator.clipboard?.writeText(code);
@@ -1721,8 +2176,27 @@
     const num = parseInt(document.getElementById('jumpLvlInput').value, 10);
     if (!isNaN(num) && num >= 1) {
       document.getElementById('adminModal').classList.remove('show');
+      if (num > maxUnlockedLevel) {
+        maxUnlockedLevel = num;
+        localStorage.setItem('tetris_max_lvl', maxUnlockedLevel);
+      }
       startLevel(num);
     }
+  };
+  document.getElementById('resetAllBtn').onclick = () => {
+    if (!confirm(t('resetConfirm1'))) return;
+    levelScores = {};
+    highScore = 0;
+    currentLevel = 1;
+    maxUnlockedLevel = 1;
+    localStorage.removeItem('tetris_pts');
+    localStorage.setItem('tetris_level_scores', JSON.stringify(levelScores));
+    localStorage.setItem('tetris_max', '0');
+    localStorage.setItem('tetris_lvl', '1');
+    localStorage.setItem('tetris_max_lvl', '1');
+    document.getElementById('adminModal').classList.remove('show');
+    startLevel(1);
+    alert(t('resetDone'));
   };
   document.getElementById('closeAdminBtn').onclick = () => {
     document.getElementById('adminModal').classList.remove('show');
@@ -1736,7 +2210,7 @@
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (unlocked && !paused && !gameOver) togglePause();
+      if (unlocked && !paused && !gameOver) togglePause(false);
     } else if (unlocked) {
       requestWakeLock();
     }
