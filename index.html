@@ -853,14 +853,14 @@
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
   }
 
-  // === 2. MODELO A DE PUNTUACIÓN POR NIVEL (INICIO LIMPIO EN V2) ===
-  if (!localStorage.getItem('tetris_v2_clean')) {
+  // === 2. MODELO A DE PUNTUACIÓN POR NIVEL (INICIO LIMPIO EN V3) ===
+  if (!localStorage.getItem('tetris_v3_clean')) {
     localStorage.removeItem('tetris_pts');
     localStorage.removeItem('tetris_max');
     localStorage.removeItem('tetris_lvl');
     localStorage.removeItem('tetris_max_lvl');
     localStorage.removeItem('tetris_level_scores');
-    localStorage.setItem('tetris_v2_clean', '1');
+    localStorage.setItem('tetris_v3_clean', '1');
   }
 
   let levelScores = {};
@@ -1483,8 +1483,9 @@
         backToBack = false;
       }
 
+      // Combo escalado por líneas limpiadas (Opción 1: 20 * cleared * min(combo, 6) * Nivel)
       if (comboCount > 0) {
-        bonus += 50 * comboCount * currentLevel;
+        bonus += (20 * cleared) * Math.min(comboCount, 6) * currentLevel;
         label += ` x${comboCount + 1}`;
       }
 

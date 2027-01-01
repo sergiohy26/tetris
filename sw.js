@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tetris-progresivo-v2';
+const CACHE_NAME = 'tetris-progresivo-v3';
 const ASSETS = [
   './',
   './index.html',
