@@ -22,6 +22,7 @@
     --accent: #38bdf8;
     --accent-dark: #0284c7;
     --gold: #fcc419;
+    --purple: #c084fc;
     --success: #51cf66;
     --danger: #fa5252;
   }
@@ -117,6 +118,7 @@
     outline: none;
   }
   .lock-input:focus { border-color: var(--accent); }
+  .lock-input:disabled { opacity: 0.45; cursor: not-allowed; }
   .lock-err {
     margin: 0;
     font-size: 0.84rem;
@@ -339,41 +341,60 @@
     color: #000;
     box-shadow: none;
   }
+  .audio-pair {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+  .audio-pair .side-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    font-size: 0.94rem;
+  }
+  .side-btn.music-off {
+    opacity: 0.55;
+  }
 
-  /* === CONTROLES TÁCTILES INFERIORES (SIMETRÍA 36px/36px CON CLAMP RESPONSIVO) === */
+  /* === CONTROLES TÁCTILES INFERIORES v4 (SIMETRÍA ESPEJO 144px / 144px CON SEPARACIÓN 24px) === */
   .touch-deck {
     width: 100%;
     max-width: 460px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: clamp(14px, 8.7vw, 36px);
-    padding: 2px clamp(6px, 2.4vw, 10px) 4px clamp(10px, 3.4vw, 14px);
+    gap: clamp(20px, 8.7vw, 36px);
+    padding: 2px clamp(10px, 3.4vw, 14px) 4px clamp(10px, 3.4vw, 14px);
     flex-shrink: 0;
   }
   .dpad-cluster {
-    display: grid;
-    grid-template-columns: repeat(3, clamp(48px, 14.07vw, 58px));
-    grid-template-rows: repeat(2, 52px);
-    gap: clamp(4px, 1.45vw, 6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .dpad-top-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 5.8vw, 24px);
   }
   .action-cluster {
     display: grid;
-    grid-template-columns: clamp(64px, 17.96vw, 74px) clamp(44px, 11.65vw, 48px);
-    grid-template-rows: 68px 46px;
-    column-gap: clamp(18px, 8.7vw, 36px);
-    row-gap: 12px;
+    grid-template-columns: repeat(2, clamp(50px, 14.56vw, 60px));
+    grid-template-rows: 56px 48px;
+    column-gap: clamp(16px, 5.8vw, 24px);
+    row-gap: 14px;
     align-items: center;
     justify-items: center;
   }
   .ctrl-btn {
-    width: 100%;
-    height: 100%;
+    width: clamp(50px, 14.56vw, 60px);
+    height: 56px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 14px;
     color: #fff;
-    font-size: 1.35rem;
+    font-size: 1.38rem;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -387,23 +408,29 @@
     color: #000;
     box-shadow: none;
   }
-  .ctrl-btn.rotate-big {
+  .ctrl-btn.soft-down {
+    width: clamp(58px, 16.5vw, 68px);
+    height: 48px;
+  }
+  .ctrl-btn.rotate-btn {
     width: 100%;
-    height: 68px;
-    border-radius: 17px;
-    font-size: 1.95rem;
+    height: 56px;
+    border-radius: 15px;
+    font-size: 1.62rem;
     border-color: #64748b;
     background: #2b303b;
+  }
+  .ctrl-btn.hold-btn {
+    width: 100%;
+    height: 48px;
+    font-size: 1.25rem;
   }
   .ctrl-btn.hard-drop {
     width: 100%;
     height: 48px;
     border-color: var(--accent);
     color: var(--accent);
-  }
-  .ctrl-btn.hold-btn {
-    width: 90%;
-    height: 46px;
+    font-size: 1.28rem;
   }
   .ctrl-btn.disabled-hold {
     opacity: 0.35;
@@ -433,46 +460,57 @@
     border-radius: 16px;
     padding: 20px 18px;
     width: 100%;
-    max-width: 370px;
+    max-width: 375px;
     max-height: 90dvh;
     overflow-y: auto;
     text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 10px;
   }
-  .modal-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
-  .modal-desc { margin: 0; font-size: 0.94rem; color: #cbd5e1; line-height: 1.45; }
+  .modal-title { margin: 0; font-size: 1.28rem; font-weight: 800; }
+  .modal-desc { margin: 0; font-size: 0.92rem; color: #cbd5e1; line-height: 1.45; }
   .btn-main {
     width: 100%;
-    padding: 13px;
+    padding: 12px;
     border: none;
     border-radius: 11px;
     background: var(--accent-dark);
     color: #fff;
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 800;
     cursor: pointer;
   }
   .btn-sub {
     width: 100%;
-    padding: 11px;
+    padding: 10px;
     border: 1px solid var(--border);
     border-radius: 11px;
     background: #16181d;
     color: #e2e8f0;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 700;
     cursor: pointer;
   }
   .btn-gold {
     width: 100%;
-    padding: 11px;
+    padding: 10px;
     border: 1px solid var(--gold);
     border-radius: 11px;
     background: rgba(252, 196, 25, 0.14);
     color: var(--gold);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-purple {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--purple);
+    border-radius: 11px;
+    background: rgba(192, 132, 252, 0.14);
+    color: #e9d5ff;
+    font-size: 0.9rem;
     font-weight: 800;
     cursor: pointer;
   }
@@ -488,12 +526,36 @@
     cursor: pointer;
   }
 
-  /* CUADRÍCULA SELECTOR DE NIVELES DESBLOQUEADOS */
+  /* SELECTOR DE MODO Y CUADRÍCULA DE NIVELES */
+  .mode-switch {
+    display: flex;
+    gap: 6px;
+    background: #121418;
+    padding: 4px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+  }
+  .mode-tab {
+    flex: 1;
+    padding: 8px 6px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mode-tab.active {
+    background: var(--accent-dark);
+    color: #fff;
+  }
+
   .level-grid-wrap {
     display: none;
     flex-direction: column;
     gap: 8px;
-    margin-top: 4px;
+    margin-top: 2px;
     text-align: left;
   }
   .level-grid-wrap.open { display: flex; }
@@ -501,7 +563,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 7px;
-    max-height: 220px;
+    max-height: 200px;
     overflow-y: auto;
     padding: 4px 2px;
   }
@@ -532,6 +594,36 @@
     color: var(--gold);
     font-variant-numeric: tabular-nums;
   }
+
+  /* PANEL DE ESTADÍSTICAS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    text-align: left;
+  }
+  .stat-card {
+    background: #14161a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .stat-val {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-val.gold { color: var(--gold); }
+  .stat-val.purple { color: var(--purple); }
 
   .admin-section {
     background: #14161a;
@@ -632,23 +724,29 @@
       <canvas class="mini-canvas" id="holdCanvas"></canvas>
     </div>
     <button class="side-btn pause-icon" id="pauseBtn" aria-label="Pausa">||</button>
-    <button class="side-btn" id="soundBtn" aria-label="Sonido">🔊</button>
+    <div class="audio-pair">
+      <button class="side-btn" id="soundBtn" aria-label="Efectos">🔊</button>
+      <button class="side-btn" id="musicBtn" aria-label="Música">🎵</button>
+    </div>
     <button class="side-btn" id="langBtn" aria-label="Idioma">🌐 ES</button>
   </aside>
 </main>
 
-<!-- BOTONERA INFERIOR -->
+<!-- BOTONERA INFERIOR v4 (SIMETRÍA ESPEJO 144px / 144px) -->
 <footer class="touch-deck">
   <div class="dpad-cluster">
-    <button class="ctrl-btn" id="btnLeft" style="grid-column:1; grid-row:1;">◀</button>
-    <button class="ctrl-btn" id="btnRight" style="grid-column:3; grid-row:1;">▶</button>
-    <button class="ctrl-btn" id="btnDown" style="grid-column:2; grid-row:2;">▼</button>
+    <div class="dpad-top-row">
+      <button class="ctrl-btn" id="btnLeft" aria-label="Izquierda">◀</button>
+      <button class="ctrl-btn" id="btnRight" aria-label="Derecha">▶</button>
+    </div>
+    <button class="ctrl-btn soft-down" id="btnDown" aria-label="Bajar">▼</button>
   </div>
 
   <div class="action-cluster">
-    <button class="ctrl-btn rotate-big" id="btnRotate" style="grid-column:1; grid-row:1;">↻</button>
-    <button class="ctrl-btn hard-drop" id="btnHard" style="grid-column:2; grid-row:1;">⏬</button>
-    <button class="ctrl-btn hold-btn" id="btnHold" style="grid-column:1; grid-row:2;">⇄</button>
+    <button class="ctrl-btn rotate-btn" id="btnRotateLeft" style="grid-column:1; grid-row:1;" aria-label="Girar izquierda">↺</button>
+    <button class="ctrl-btn rotate-btn" id="btnRotate" style="grid-column:2; grid-row:1;" aria-label="Girar derecha">↻</button>
+    <button class="ctrl-btn hold-btn" id="btnHold" style="grid-column:1; grid-row:2;" aria-label="Reservar">⇄</button>
+    <button class="ctrl-btn hard-drop" id="btnHard" style="grid-column:2; grid-row:2;" aria-label="Caída instantánea">⏬</button>
   </div>
 </footer>
 
@@ -657,9 +755,16 @@
   <div class="modal-card">
     <h2 class="modal-title" id="modalTitle">¡Nivel Superado!</h2>
     <p class="modal-desc" id="modalDesc">Excelente trabajo.</p>
+
+    <div class="mode-switch" id="modeSwitchWrap" style="display:none;">
+      <button type="button" class="mode-tab active" id="tabCampaign">Campaña</button>
+      <button type="button" class="mode-tab" id="tabMarathon">Maratón ∞</button>
+    </div>
+
     <button class="btn-main" id="modalPrimaryBtn">Siguiente Nivel ▶</button>
     <button class="btn-sub" id="modalSecondaryBtn" style="display:none;">Reintentar Nivel 🔄</button>
     <button class="btn-sub" id="modalSelectLvlBtn" style="display:none;">☰ Seleccionar Nivel</button>
+    <button class="btn-purple" id="modalStatsBtn" style="display:none;">📊 Estadísticas</button>
 
     <div class="level-grid-wrap" id="levelGridWrap">
       <span class="admin-label" id="selectLvlHint">Niveles desbloqueados (Récord personal):</span>
@@ -667,6 +772,27 @@
     </div>
 
     <button class="btn-gold" id="modalBackupBtn" style="display:none;">Copiar Respaldo (BKP) 📋</button>
+  </div>
+</div>
+
+<!-- MODAL DE ESTADÍSTICAS PERSONALES -->
+<div class="modal-overlay" id="statsModal">
+  <div class="modal-card">
+    <h2 class="modal-title" id="statsTitle">📊 Estadísticas</h2>
+    <div class="stats-grid" id="statsGrid"></div>
+    <button class="btn-sub" id="closeStatsBtn">Cerrar ✖</button>
+  </div>
+</div>
+
+<!-- MODAL PROPIO PARA RESPALDOS Y DIÁLOGOS (SIN ALERT/PROMPT NATIVOS) -->
+<div class="modal-overlay" id="dialogModal">
+  <div class="modal-card">
+    <h2 class="modal-title" id="dialogTitle">Respaldo</h2>
+    <p class="modal-desc" id="dialogDesc"></p>
+    <input type="text" class="lock-input" id="dialogInput" style="display:none;font-size:0.86rem;" autocomplete="off">
+    <div class="code-output" id="dialogCodeBox" style="display:none;"></div>
+    <button class="btn-main" id="dialogConfirmBtn">Aceptar</button>
+    <button class="btn-sub" id="dialogCancelBtn" style="display:none;">Cancelar</button>
   </div>
 </div>
 
@@ -716,8 +842,8 @@
   </div>
 </div>
 
+<!-- FIN BLOQUE 1 -->
 <script>
-
 (() => {
   // === 1. DICCIONARIO TRILINGÜE (ES / EN / PT) ===
   const I18N = {
@@ -728,6 +854,8 @@
       unlockBtn: 'Desbloquear Juego ▶',
       restoreBtn: 'Restaurar Respaldo (BKP-...) 📥',
       errInvalid: 'Clave o código inválido o expirado.',
+      errBlockedTemp: '⛔ Acceso bloqueado por seguridad. Intenta en {t}.',
+      errBlockedPerm: '🔒 Acceso denegado permanentemente tras 3 infracciones de seguridad.',
       level: 'NIVEL',
       lvlShort: 'NV',
       lines: 'LÍNEAS',
@@ -735,6 +863,8 @@
       doubles: 'DOBLES',
       next: 'SIGUIENTE',
       hold: 'RESERVA',
+      marathonStage: '∞ · MARATÓN',
+      marathonGoal: 'NV {n} · LÍNEAS: {l}',
       stages: ['CIMIENTOS', 'ARQUITECTO', 'EXCAVADOR', 'ESTRATEGA', 'MAESTRO', 'GRAN MAESTRO'],
       winTitle: '🌟 ¡Nivel {n} Superado!',
       winDesc: 'Etapa: <b>{s}</b><br>Puntaje del nivel: <b>{ls}</b> (Récord: <b>{lb}</b>)<br>Puntaje total: <b>{p}</b>',
@@ -744,20 +874,54 @@
       bkpCopied: '¡Código de respaldo copiado!',
       bkpLoaded: '¡Progreso restaurado con éxito! Nivel {n}',
       bkpInvalid: 'Código de respaldo inválido.',
-      bkpPrompt: 'Pega aquí tu código de respaldo BKP-...:',
+      bkpPromptTitle: 'Restaurar Respaldo (BKP)',
+      bkpPromptDesc: 'Pega aquí tu código de respaldo BKP-...:',
+      bkpExportTitle: 'Código de Respaldo (BKP)',
+      bkpExportDesc: 'Guarda este código en tus Notas o en WhatsApp para conservar tu progreso:',
       loseTitle: '✨ ¡Sigue Intentándolo!',
+      marathonOverTitle: '🏁 Fin del Maratón',
+      marathonOverDesc: 'Nivel alcanzado: <b>{n}</b> · Líneas: <b>{l}</b><br>Puntaje logrado: <b>{ls}</b><br>Récord Maratón: <b>{mb}</b>',
       retryBtn: 'Reintentar Nivel {n} 🔄',
+      newMarathonBtn: 'Nuevo Maratón ∞ ▶',
       loseTop: '¡Has superado el límite superior!',
       loseFull: '¡Tablero lleno! Inténtalo de nuevo.',
       loseTime: '¡Se agotó el tiempo!',
       pauseTitle: '⏸ Juego en Pausa',
       pauseDesc: 'Etapa: <b>{s}</b> · Nivel <b>{n}</b><br>Puntaje en curso: <b>{ls}</b> · Récord nivel: <b>{lb}</b>',
+      pauseMarathonDesc: 'Modo: <b>Maratón Infinito</b> · Nivel <b>{n}</b><br>Puntaje actual: <b>{ls}</b> · Récord Maratón: <b>{mb}</b>',
+      modeCampaign: 'Campaña',
+      modeMarathon: 'Maratón ∞',
       resumeBtn: '▶ Continuar Partida',
       restartLvlBtn: '↻ Reiniciar Nivel {n}',
+      restartMarathonBtn: '↻ Reiniciar Maratón',
       selectLvlBtn: '☰ Seleccionar Nivel',
       selectLvlHint: 'Niveles desbloqueados (Récord personal):',
-      resetConfirm1: '¿Seguro que deseas reiniciar TODO tu progreso al Nivel 1 con 0 puntos?\n(Tu clave maestra seguirá activa).',
-      resetDone: '¡Progreso reiniciado al Nivel 1 con 0 puntos!'
+      statsBtn: '📊 Estadísticas',
+      statsTitle: '📊 Estadísticas Personales',
+      statGames: 'Partidas jugadas',
+      statLevels: 'Niveles superados',
+      statLines: 'Líneas totales',
+      statTetrises: 'Jugadas Tetris',
+      statTspins: 'T-Spins realizados',
+      statAllClears: 'Tableros Perfectos',
+      statMaxCombo: 'Combo máximo',
+      statMarathon: 'Récord Maratón',
+      statTime: 'Tiempo jugado',
+      closeBtn: 'Cerrar ✖',
+      acceptBtn: 'Aceptar',
+      cancelBtn: 'Cancelar',
+      resumeMarathonTitle: '∞ Partida Guardada',
+      resumeMarathonDesc: 'Tienes una partida de Maratón en curso (Nivel <b>{n}</b> · <b>{ls}</b> pts). ¿Deseas reanudarla?',
+      resumeYesBtn: 'Reanudar Partida ▶',
+      resumeNoBtn: 'Empezar Nueva 🔄',
+      resetConfirmTitle: '⚠️ Reiniciar Todo',
+      resetConfirm1: '¿Seguro que deseas reiniciar TODO tu progreso al Nivel 1 con 0 puntos? (Tu sesión seguirá activa).',
+      resetDone: '¡Progreso reiniciado al Nivel 1 con 0 puntos!',
+      tspinNone: '¡T-SPIN!',
+      tspinSingle: '¡T-SPIN SINGLE!',
+      tspinDouble: '¡T-SPIN DOUBLE!',
+      tspinTriple: '¡T-SPIN TRIPLE!',
+      allClearTxt: '✨ ¡TABLERO PERFECTO!'
     },
     en: {
       appTitle: 'Progressive Tetris',
@@ -766,6 +930,8 @@
       unlockBtn: 'Unlock Game ▶',
       restoreBtn: 'Restore Backup (BKP-...) 📥',
       errInvalid: 'Invalid or expired key/code.',
+      errBlockedTemp: '⛔ Access locked for security. Try again in {t}.',
+      errBlockedPerm: '🔒 Access permanently denied after 3 security strikes.',
       level: 'LEVEL',
       lvlShort: 'LV',
       lines: 'LINES',
@@ -773,6 +939,8 @@
       doubles: 'DOUBLES',
       next: 'NEXT',
       hold: 'HOLD',
+      marathonStage: '∞ · MARATHON',
+      marathonGoal: 'LV {n} · LINES: {l}',
       stages: ['FOUNDATIONS', 'ARCHITECT', 'EXCAVATOR', 'STRATEGIST', 'MASTER', 'GRANDMASTER'],
       winTitle: '🌟 Level {n} Cleared!',
       winDesc: 'Stage: <b>{s}</b><br>Level score: <b>{ls}</b> (Best: <b>{lb}</b>)<br>Total score: <b>{p}</b>',
@@ -782,20 +950,54 @@
       bkpCopied: 'Backup code copied!',
       bkpLoaded: 'Progress restored! Level {n}',
       bkpInvalid: 'Invalid backup code.',
-      bkpPrompt: 'Paste your BKP-... backup code here:',
+      bkpPromptTitle: 'Restore Backup (BKP)',
+      bkpPromptDesc: 'Paste your BKP-... backup code here:',
+      bkpExportTitle: 'Backup Code (BKP)',
+      bkpExportDesc: 'Save this code in Notes or WhatsApp to keep your progress:',
       loseTitle: '✨ Keep Trying!',
+      marathonOverTitle: '🏁 Marathon Over',
+      marathonOverDesc: 'Level reached: <b>{n}</b> · Lines: <b>{l}</b><br>Run score: <b>{ls}</b><br>Marathon Best: <b>{mb}</b>',
       retryBtn: 'Retry Level {n} 🔄',
+      newMarathonBtn: 'New Marathon ∞ ▶',
       loseTop: 'You crossed the top limit!',
       loseFull: 'Board is full! Try again.',
       loseTime: 'Time is up!',
       pauseTitle: '⏸ Game Paused',
       pauseDesc: 'Stage: <b>{s}</b> · Level <b>{n}</b><br>Current run: <b>{ls}</b> · Level best: <b>{lb}</b>',
+      pauseMarathonDesc: 'Mode: <b>Infinite Marathon</b> · Level <b>{n}</b><br>Current score: <b>{ls}</b> · Marathon Best: <b>{mb}</b>',
+      modeCampaign: 'Campaign',
+      modeMarathon: 'Marathon ∞',
       resumeBtn: '▶ Resume Game',
       restartLvlBtn: '↻ Restart Level {n}',
+      restartMarathonBtn: '↻ Restart Marathon',
       selectLvlBtn: '☰ Select Level',
       selectLvlHint: 'Unlocked levels (Personal best):',
-      resetConfirm1: 'Are you sure you want to reset ALL progress to Level 1 with 0 points?\n(Your master key will remain active).',
-      resetDone: 'Progress reset to Level 1 with 0 points!'
+      statsBtn: '📊 Statistics',
+      statsTitle: '📊 Personal Statistics',
+      statGames: 'Games played',
+      statLevels: 'Levels cleared',
+      statLines: 'Total lines',
+      statTetrises: 'Tetris clears',
+      statTspins: 'T-Spins performed',
+      statAllClears: 'All-Clears',
+      statMaxCombo: 'Max combo',
+      statMarathon: 'Marathon best',
+      statTime: 'Time played',
+      closeBtn: 'Close ✖',
+      acceptBtn: 'OK',
+      cancelBtn: 'Cancel',
+      resumeMarathonTitle: '∞ Saved Marathon',
+      resumeMarathonDesc: 'You have an active Marathon run (Level <b>{n}</b> · <b>{ls}</b> pts). Resume it?',
+      resumeYesBtn: 'Resume Run ▶',
+      resumeNoBtn: 'Start New 🔄',
+      resetConfirmTitle: '⚠️ Reset Everything',
+      resetConfirm1: 'Are you sure you want to reset ALL progress to Level 1 with 0 points? (Your session will remain active).',
+      resetDone: 'Progress reset to Level 1 with 0 points!',
+      tspinNone: 'T-SPIN!',
+      tspinSingle: 'T-SPIN SINGLE!',
+      tspinDouble: 'T-SPIN DOUBLE!',
+      tspinTriple: 'T-SPIN TRIPLE!',
+      allClearTxt: '✨ ALL CLEAR!'
     },
     pt: {
       appTitle: 'Tetris Progressivo',
@@ -804,6 +1006,8 @@
       unlockBtn: 'Desbloquear Jogo ▶',
       restoreBtn: 'Restaurar Backup (BKP-...) 📥',
       errInvalid: 'Chave ou código inválido ou expirado.',
+      errBlockedTemp: '⛔ Acesso bloqueado por segurança. Tente em {t}.',
+      errBlockedPerm: '🔒 Acesso negado permanentemente após 3 infrações de segurança.',
       level: 'NÍVEL',
       lvlShort: 'NV',
       lines: 'LINHAS',
@@ -811,6 +1015,8 @@
       doubles: 'DUPLOS',
       next: 'PRÓXIMA',
       hold: 'RESERVA',
+      marathonStage: '∞ · MARATONA',
+      marathonGoal: 'NV {n} · LINHAS: {l}',
       stages: ['ALICERCE', 'ARQUITETO', 'ESCAVADOR', 'ESTRATEGISTA', 'MESTRE', 'GRÃO-MESTRE'],
       winTitle: '🌟 Nível {n} Concluído!',
       winDesc: 'Etapa: <b>{s}</b><br>Pontos do nível: <b>{ls}</b> (Recorde: <b>{lb}</b>)<br>Pontuação total: <b>{p}</b>',
@@ -820,20 +1026,54 @@
       bkpCopied: 'Código de backup copiado!',
       bkpLoaded: 'Progresso restaurado! Nível {n}',
       bkpInvalid: 'Código de backup inválido.',
-      bkpPrompt: 'Cole seu código de backup BKP-... aqui:',
+      bkpPromptTitle: 'Restaurar Backup (BKP)',
+      bkpPromptDesc: 'Cole seu código de backup BKP-... aqui:',
+      bkpExportTitle: 'Código de Backup (BKP)',
+      bkpExportDesc: 'Salve este código em Notas ou no WhatsApp para manter seu progresso:',
       loseTitle: '✨ Continue Tentando!',
+      marathonOverTitle: '🏁 Fim da Maratona',
+      marathonOverDesc: 'Nível alcançado: <b>{n}</b> · Linhas: <b>{l}</b><br>Pontos obtidos: <b>{ls}</b><br>Recorde Maratona: <b>{mb}</b>',
       retryBtn: 'Tentar Nível {n} Novamente 🔄',
+      newMarathonBtn: 'Nova Maratona ∞ ▶',
       loseTop: 'Você ultrapassou o limite superior!',
       loseFull: 'Tabuleiro cheio! Tente novamente.',
       loseTime: 'O tempo acabou!',
       pauseTitle: '⏸ Jogo Pausado',
       pauseDesc: 'Etapa: <b>{s}</b> · Nível <b>{n}</b><br>Pontos atuais: <b>{ls}</b> · Recorde nível: <b>{lb}</b>',
+      pauseMarathonDesc: 'Modo: <b>Maratona Infinita</b> · Nível <b>{n}</b><br>Pontos atuais: <b>{ls}</b> · Recorde Maratona: <b>{mb}</b>',
+      modeCampaign: 'Campanha',
+      modeMarathon: 'Maratona ∞',
       resumeBtn: '▶ Continuar Jogo',
       restartLvlBtn: '↻ Reiniciar Nível {n}',
+      restartMarathonBtn: '↻ Reiniciar Maratona',
       selectLvlBtn: '☰ Selecionar Nível',
       selectLvlHint: 'Níveis desbloqueados (Recorde pessoal):',
-      resetConfirm1: 'Tem certeza de que deseja reiniciar TODO o seu progresso para o Nível 1 com 0 pontos?\n(Sua chave mestra permanecerá ativa).',
-      resetDone: 'Progresso reiniciado para o Nível 1 com 0 pontos!'
+      statsBtn: '📊 Estatísticas',
+      statsTitle: '📊 Estatísticas Pessoais',
+      statGames: 'Partidas jogadas',
+      statLevels: 'Níveis concluídos',
+      statLines: 'Linhas totais',
+      statTetrises: 'Jogadas Tetris',
+      statTspins: 'T-Spins realizados',
+      statAllClears: 'Tabuleiros Perfeitos',
+      statMaxCombo: 'Combo máximo',
+      statMarathon: 'Recorde Maratona',
+      statTime: 'Tempo jogado',
+      closeBtn: 'Fechar ✖',
+      acceptBtn: 'OK',
+      cancelBtn: 'Cancelar',
+      resumeMarathonTitle: '∞ Partida Salva',
+      resumeMarathonDesc: 'Você tem uma Maratona em andamento (Nível <b>{n}</b> · <b>{ls}</b> pts). Deseja retomar?',
+      resumeYesBtn: 'Retomar Partida ▶',
+      resumeNoBtn: 'Iniciar Nova 🔄',
+      resetConfirmTitle: '⚠️ Reiniciar Tudo',
+      resetConfirm1: 'Tem certeza de que deseja reiniciar TODO o seu progresso para o Nível 1 com 0 pontos? (Sua sessão permanecerá ativa).',
+      resetDone: 'Progresso reiniciado para o Nível 1 com 0 pontos!',
+      tspinNone: 'T-SPIN!',
+      tspinSingle: 'T-SPIN SINGLE!',
+      tspinDouble: 'T-SPIN DOUBLE!',
+      tspinTriple: 'T-SPIN TRIPLE!',
+      allClearTxt: '✨ TABULEIRO PERFEITO!'
     }
   };
 
@@ -853,14 +1093,45 @@
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
   }
 
-  // === 2. MODELO A DE PUNTUACIÓN POR NIVEL (INICIO LIMPIO EN V3) ===
-  if (!localStorage.getItem('tetris_v3_clean')) {
+  function formatPlayTime(sec) {
+    const total = Math.floor(sec || 0);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
+  }
+
+  // === 2. MODELO A DE PUNTUACIÓN DEFINITIVA v4 (INICIO LIMPIO ÚNICO tetris_v4_clean) ===
+  if (!localStorage.getItem('tetris_v4_clean')) {
     localStorage.removeItem('tetris_pts');
     localStorage.removeItem('tetris_max');
     localStorage.removeItem('tetris_lvl');
     localStorage.removeItem('tetris_max_lvl');
     localStorage.removeItem('tetris_level_scores');
-    localStorage.setItem('tetris_v3_clean', '1');
+    localStorage.removeItem('tetris_stats');
+    localStorage.removeItem('tetris_marathon_max');
+    localStorage.removeItem('tetris_marathon_save');
+    localStorage.setItem('tetris_v4_clean', '1');
+  }
+
+  const DEFAULT_STATS = {
+    gamesPlayed: 0,
+    levelsCleared: 0,
+    totalLines: 0,
+    tetrises: 0,
+    tspins: 0,
+    allClears: 0,
+    maxCombo: 0,
+    playTimeSec: 0
+  };
+
+  let stats = { ...DEFAULT_STATS };
+  try {
+    const rawStats = localStorage.getItem('tetris_stats');
+    if (rawStats) stats = { ...DEFAULT_STATS, ...(JSON.parse(rawStats) || {}) };
+  } catch (e) { stats = { ...DEFAULT_STATS }; }
+
+  function saveStats() {
+    localStorage.setItem('tetris_stats', JSON.stringify(stats));
   }
 
   let levelScores = {};
@@ -869,9 +1140,12 @@
     if (rawMap) levelScores = JSON.parse(rawMap) || {};
   } catch (e) { levelScores = {}; }
 
+  let gameMode = 'campaign'; // 'campaign' | 'marathon'
   let currentLevel = parseInt(localStorage.getItem('tetris_lvl')) || 1;
   let maxUnlockedLevel = Math.max(currentLevel, parseInt(localStorage.getItem('tetris_max_lvl')) || 1);
   let highScore = parseInt(localStorage.getItem('tetris_max')) || 0;
+  let marathonMaxScore = parseInt(localStorage.getItem('tetris_marathon_max')) || 0;
+  let marathonLevel = 1;
   let levelScore = 0;
 
   function getTotalBestScore() {
@@ -883,6 +1157,7 @@
   }
 
   function getDisplayedTotalScore() {
+    if (gameMode === 'marathon') return levelScore;
     const baseTotal = getTotalBestScore();
     const prevBest = levelScores[currentLevel] || 0;
     const improvement = Math.max(0, levelScore - prevBest);
@@ -893,7 +1168,7 @@
     localStorage.setItem('tetris_level_scores', JSON.stringify(levelScores));
   }
 
-  // === 3. SEGURIDAD, TOKENS DE ACTIVACIÓN ÚNICA (SDK-...) Y RESPALDOS BKP-... ===
+  // === 3. SEGURIDAD, TOKENS SDK-... Y RESPALDOS RETROCOMPATIBLES BKP-... ===
   const MASTER_KEY = 'Sergio#9806';
   const APP_URL = 'sergiohy26.github.io/tetris/';
   const SECRET_SALT = 'TETRIS_PRO_2026_SERGIO';
@@ -929,18 +1204,43 @@
     return `${s}s`;
   }
 
+  function isPermanentlyBlocked() {
+    return localStorage.getItem('tetris_perm_block') === '1';
+  }
+
+  function refreshLockScreenState() {
+    const inputEl = document.getElementById('accessInput');
+    const btnEl = document.getElementById('unlockBtn');
+    const errEl = document.getElementById('lockError');
+    if (isPermanentlyBlocked()) {
+      inputEl.disabled = true;
+      btnEl.disabled = true;
+      btnEl.style.opacity = '0.45';
+      errEl.textContent = t('errBlockedPerm');
+    } else {
+      inputEl.disabled = false;
+      btnEl.disabled = false;
+      btnEl.style.opacity = '1';
+    }
+  }
+
   function validateAccessInput(raw) {
+    if (isPermanentlyBlocked()) {
+      return { ok: false, customErr: t('errBlockedPerm') };
+    }
+
     const val = (raw || '').trim();
     if (val === MASTER_KEY) {
       localStorage.removeItem('tetris_fail_count');
       localStorage.removeItem('tetris_lock_until');
+      localStorage.removeItem('tetris_lock_strikes');
       return { ok: true, role: 'master', exp: 0 };
     }
 
     const lockUntil = parseInt(localStorage.getItem('tetris_lock_until') || '0', 10);
     const now = Date.now();
     if (lockUntil > now) {
-      return { ok: false, customErr: `⛔ Acceso bloqueado por seguridad. Intenta en ${formatLockRemaining(lockUntil - now)}.` };
+      return { ok: false, customErr: t('errBlockedTemp').replace('{t}', formatLockRemaining(lockUntil - now)) };
     }
 
     if (val.startsWith('SDK-')) {
@@ -955,6 +1255,7 @@
             if (!isNaN(expSec) && nowSec <= expSec) {
               localStorage.removeItem('tetris_fail_count');
               localStorage.removeItem('tetris_lock_until');
+              localStorage.removeItem('tetris_lock_strikes');
               return { ok: true, role: 'guest', exp: 0 };
             }
           }
@@ -968,15 +1269,21 @@
       let strikes = parseInt(localStorage.getItem('tetris_lock_strikes') || '0', 10) + 1;
       localStorage.setItem('tetris_lock_strikes', strikes);
       localStorage.setItem('tetris_fail_count', '0');
-      const hours = strikes === 1 ? 1 : (strikes === 2 ? 6 : 24);
+      if (strikes >= 3) {
+        localStorage.setItem('tetris_perm_block', '1');
+        refreshLockScreenState();
+        return { ok: false, customErr: t('errBlockedPerm') };
+      }
+      const hours = strikes === 1 ? 1 : 6;
       localStorage.setItem('tetris_lock_until', now + hours * 3600000);
-      return { ok: false, customErr: `⛔ Acceso bloqueado por seguridad. Intenta en ${hours}h.` };
+      return { ok: false, customErr: t('errBlockedTemp').replace('{t}', `${hours}h`) };
     }
 
     return { ok: false, customErr: `${t('errInvalid')} (${fails}/3)` };
   }
 
   function checkSavedSession() {
+    if (isPermanentlyBlocked()) return false;
     const saved = localStorage.getItem('tetris_auth');
     if (!saved) return false;
     try {
@@ -995,10 +1302,13 @@
 
   function exportBackupCode() {
     const state = {
+      v: 4,
       l: currentLevel,
       u: maxUnlockedLevel,
       m: highScore,
-      ls: levelScores
+      mm: marathonMaxScore,
+      ls: levelScores,
+      st: stats
     };
     const json = JSON.stringify(state);
     const sig = computeHash(json);
@@ -1021,10 +1331,16 @@
           levelScores = st.ls;
           saveLevelScoresMap();
         }
+        if (st.st && typeof st.st === 'object') {
+          stats = { ...DEFAULT_STATS, ...st.st };
+          saveStats();
+        }
         highScore = Math.max(highScore, st.m || 0, getTotalBestScore());
+        marathonMaxScore = Math.max(marathonMaxScore, st.mm || 0);
         localStorage.setItem('tetris_lvl', currentLevel);
         localStorage.setItem('tetris_max_lvl', maxUnlockedLevel);
         localStorage.setItem('tetris_max', highScore);
+        localStorage.setItem('tetris_marathon_max', marathonMaxScore);
         return true;
       }
     } catch (e) {}
@@ -1070,10 +1386,20 @@
     '0>3': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]]
   };
 
-  // === 5. AUDIO SINTETIZADO CALIBRADO (COMPRESOR MAESTRO + ESCALA DE LÍNEAS) ===
+  // === 5. AUDIO SINTETIZADO SFX + MÚSICA AMBIENTAL PROCEDURAL (WEB AUDIO API — 0 KB) ===
   let audioCtx = null;
   let masterComp = null;
   let soundEnabled = localStorage.getItem('tetris_sfx') !== '0';
+  let musicEnabled = localStorage.getItem('tetris_bgm') === '1';
+  let bgmTimer = null;
+  let bgmStep = 0;
+
+  const BGM_NOTES = [
+    220.00, 261.63, 329.63, 293.66,
+    246.94, 293.66, 392.00, 329.63,
+    196.00, 246.94, 293.66, 261.63,
+    174.61, 220.00, 261.63, 329.63
+  ];
 
   function ensureAudio() {
     if (!audioCtx) {
@@ -1111,6 +1437,58 @@
     } catch (e) {}
   }
 
+  function playAmbientStep() {
+    if (!musicEnabled || paused || gameOver || !unlocked) return;
+    try {
+      ensureAudio();
+      const now = audioCtx.currentTime;
+      const freq = BGM_NOTES[bgmStep % BGM_NOTES.length];
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(680, now);
+
+      gain.gain.setValueAtTime(0.0005, now);
+      gain.gain.linearRampToValueAtTime(0.042, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.34);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterComp);
+      osc.start(now);
+      osc.stop(now + 0.36);
+
+      if (bgmStep % 4 === 0) {
+        const bassOsc = audioCtx.createOscillator();
+        const bassGain = audioCtx.createGain();
+        bassOsc.type = 'sine';
+        bassOsc.frequency.setValueAtTime(freq * 0.5, now);
+        bassGain.gain.setValueAtTime(0.0005, now);
+        bassGain.gain.linearRampToValueAtTime(0.055, now + 0.03);
+        bassGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.45);
+        bassOsc.connect(bassGain);
+        bassGain.connect(masterComp);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.48);
+      }
+      bgmStep++;
+    } catch (e) {}
+  }
+
+  function syncAmbientMusic(inDanger = false) {
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+    if (!musicEnabled || paused || gameOver || !unlocked) return;
+    const intervalMs = inDanger ? 330 : 390;
+    bgmTimer = setInterval(playAmbientStep, intervalMs);
+  }
+
   const SFX = {
     move: () => playTone(340, 'triangle', 0.035, 0.14),
     softDrop: () => playTone(240, 'triangle', 0.025, 0.12),
@@ -1120,8 +1498,18 @@
       playTone(260, 'triangle', 0.10, 0.28, 125);
     },
     hold: () => playTone(390, 'triangle', 0.08, 0.18, 520),
+    tspin: () => {
+      playTone(587, 'triangle', 0.09, 0.28, null, 0);
+      playTone(880, 'triangle', 0.11, 0.30, null, 0.06);
+      playTone(1174, 'sine', 0.18, 0.30, null, 0.12);
+    },
+    allClear: () => {
+      [523, 659, 784, 1046, 1318].forEach((f, i) => {
+        playTone(f, 'sine', 0.16, 0.28, null, i * 0.065);
+      });
+    },
     clear: (lines, combo, isB2B) => {
-      const pitchShift = Math.min(180, Math.max(0, combo) * 28);
+      const pitchShift = Math.min(220, Math.max(0, combo) * 24);
       if (lines === 1) {
         playTone(523 + pitchShift, 'triangle', 0.14, 0.26, 587 + pitchShift);
       } else if (lines === 2) {
@@ -1136,9 +1524,9 @@
         playTone(659 + pitchShift, 'triangle', 0.10, 0.32, null, 0.06);
         playTone(784 + pitchShift, 'triangle', 0.10, 0.33, null, 0.12);
         playTone(1046 + pitchShift, 'triangle', 0.22, 0.35, null, 0.18);
-        if (isB2B) {
-          playTone(1318 + pitchShift, 'sine', 0.20, 0.24, null, 0.25);
-        }
+      }
+      if (isB2B) {
+        playTone(1318 + pitchShift, 'sine', 0.20, 0.24, null, 0.24);
       }
     },
     win: () => {
@@ -1152,11 +1540,29 @@
       });
     }
   };
-
-  // === 6. PROGRESIÓN DE 6 ETAPAS (20 NIVELES CADA UNA) ===
+  // === 6. PROGRESIÓN DE 6 ETAPAS (20 NIVELES CADA UNA) + MODO MARATÓN ===
   const STAGE_NUMS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
   function getLevelConfig(lvl) {
+    if (gameMode === 'marathon') {
+      const mLvl = Math.max(1, lvl);
+      const gravityMs = Math.max(45, Math.round(850 * Math.pow(0.88, mLvl - 1)));
+      return {
+        level: mLvl,
+        stageIdx: 0,
+        stageNum: '∞',
+        subLvl: mLvl,
+        isBoss: false,
+        isSubBoss: false,
+        gravityMs,
+        type: 'marathon',
+        targetLines: mLvl * 10,
+        targetSpecial: 0,
+        garbageRows: 0,
+        timeLimit: 0
+      };
+    }
+
     const stageIdx = Math.min(5, Math.floor((lvl - 1) / 20));
     const subLvl = ((lvl - 1) % 20) + 1;
     const isBoss = (subLvl === 20);
@@ -1213,13 +1619,14 @@
     };
   }
 
-  // === 7. ESTADO DEL JUEGO ===
+  // === 7. ESTADO DEL JUEGO Y EFECTOS VISUALES v4 ===
   let board = [];
   let bag = [];
   let active = null;
   let nextPieceType = null;
   let holdPieceType = null;
   let holdUsed = false;
+  let lastActionWasRotate = false;
 
   let linesCleared = 0;
   let specialCount = 0;
@@ -1234,6 +1641,17 @@
   let floatingTexts = [];
   let flashRows = [];
   let flashTimer = 0;
+
+  // Partículas, estela Hard Drop, colapso suave y screen-shake
+  let particles = [];
+  const MAX_PARTICLES = 50;
+  let dropTrails = [];
+  let shakeTimer = 0;
+  let shakeIntensity = 0;
+  let collapseAnimTimer = 0;
+  const COLLAPSE_ANIM_MS = 80;
+  let collapseThresholdRow = -1;
+  let collapseRowsCount = 0;
 
   let dropAccumulator = 0;
   let lockTimer = 0;
@@ -1251,6 +1669,40 @@
 
   const ICON_PAUSE = '||';
   const ICON_PLAY = '\u25B6\uFE0E';
+
+  // Auto-guardado de partida en curso para Modo Maratón (anti-llamadas)
+  function saveMarathonRun() {
+    if (gameMode !== 'marathon' || gameOver) return;
+    try {
+      const snapshot = {
+        board,
+        bag,
+        nextPieceType,
+        holdPieceType,
+        holdUsed,
+        linesCleared,
+        marathonLevel,
+        levelScore,
+        comboCount,
+        backToBack
+      };
+      localStorage.setItem('tetris_marathon_save', JSON.stringify(snapshot));
+    } catch (e) {}
+  }
+
+  function clearMarathonRun() {
+    localStorage.removeItem('tetris_marathon_save');
+  }
+
+  function getSavedMarathonRun() {
+    try {
+      const raw = localStorage.getItem('tetris_marathon_save');
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (data && Array.isArray(data.board) && data.board.length === ROWS) return data;
+    } catch (e) {}
+    return null;
+  }
 
   // === 8. CANVAS NÍTIDO ===
   const boardCanvas = document.getElementById('boardCanvas');
@@ -1279,7 +1731,7 @@
   }
   window.addEventListener('resize', resizeCanvases);
 
-  // === 9. LÓGICA DE PIEZAS Y TABLERO ===
+  // === 9. LÓGICA DE PIEZAS, T-SPINS, PARTÍCULAS Y TABLERO ===
   function refillBag() {
     const arr = [...PIECE_KEYS];
     for (let i = arr.length - 1; i > 0; i--) {
@@ -1316,6 +1768,7 @@
       x: Math.floor((COLS - matrix[0].length) / 2),
       y: type === 'I' ? -1 : 0
     };
+    lastActionWasRotate = false;
     lockTimer = 0;
     lockMoves = 0;
     if (collides(active.matrix, active.x, active.y)) {
@@ -1362,6 +1815,7 @@
         active.x += kx;
         active.y -= ky;
         active.rot = newRot;
+        lastActionWasRotate = true;
         resetLockIfGrounded();
         SFX.rotate();
         return;
@@ -1373,6 +1827,7 @@
     if (!active || paused || gameOver) return false;
     if (!collides(active.matrix, active.x + dx, active.y)) {
       active.x += dx;
+      lastActionWasRotate = false;
       resetLockIfGrounded();
       SFX.move();
       return true;
@@ -1393,10 +1848,81 @@
     return gy;
   }
 
+  function detectTSpin() {
+    if (!active || active.type !== 'T' || !lastActionWasRotate) return false;
+    // Centro de la pieza T en su matriz 3x3 es (active.x + 1, active.y + 1)
+    const cx = active.x + 1;
+    const cy = active.y + 1;
+    const corners = [
+      [cx - 1, cy - 1],
+      [cx + 1, cy - 1],
+      [cx - 1, cy + 1],
+      [cx + 1, cy + 1]
+    ];
+    let occupied = 0;
+    for (const [x, y] of corners) {
+      if (x < 0 || x >= COLS || y >= ROWS) {
+        occupied++;
+      } else if (y >= 0 && board[y][x] !== null) {
+        occupied++;
+      }
+    }
+    return occupied >= 3;
+  }
+
+  function spawnRowParticles(rowIdx, rowColors) {
+    const perRow = Math.min(8, Math.max(4, Math.floor((MAX_PARTICLES - particles.length) / 2)));
+    for (let i = 0; i < perRow; i++) {
+      if (particles.length >= MAX_PARTICLES) break;
+      const colIdx = Math.floor(Math.random() * COLS);
+      const color = rowColors[colIdx] || '#38bdf8';
+      particles.push({
+        x: (colIdx + 0.5) / COLS,
+        y: (rowIdx + 0.5) / ROWS,
+        vx: (Math.random() - 0.5) * 0.014,
+        vy: -0.004 - Math.random() * 0.008,
+        size: 3 + Math.random() * 2.5,
+        color,
+        life: 350,
+        maxLife: 350
+      });
+    }
+  }
+
+  function triggerScreenShake(intensity = 2.5, duration = 65) {
+    shakeIntensity = intensity;
+    shakeTimer = duration;
+  }
+
   function hardDrop() {
     if (!active || paused || gameOver) return;
+    const startY = active.y;
     const targetY = getGhostY();
-    const dropped = Math.max(0, targetY - active.y);
+    const dropped = Math.max(0, targetY - startY);
+
+    if (dropped > 0) {
+      let minC = COLS, maxC = -1;
+      for (let r = 0; r < active.matrix.length; r++) {
+        for (let c = 0; c < active.matrix[r].length; c++) {
+          if (active.matrix[r][c]) {
+            minC = Math.min(minC, active.x + c);
+            maxC = Math.max(maxC, active.x + c);
+          }
+        }
+      }
+      if (minC <= maxC) {
+        dropTrails.push({
+          minCol: minC,
+          maxCol: maxC + 1,
+          startRow: Math.max(0, startY),
+          endRow: targetY + 2,
+          color: COLORS[active.type],
+          life: 120,
+          maxLife: 120
+        });
+      }
+    }
+
     levelScore += dropped * 2;
     active.y = targetY;
     SFX.drop();
@@ -1428,10 +1954,17 @@
         break;
       }
     }
-    document.getElementById('boardWrap').classList.toggle('danger-zone', danger);
+    const wrap = document.getElementById('boardWrap');
+    const wasDanger = wrap.classList.contains('danger-zone');
+    wrap.classList.toggle('danger-zone', danger);
+    if (wasDanger !== danger) {
+      syncAmbientMusic(danger);
+    }
   }
 
   function lockPiece() {
+    const isTSpin = detectTSpin();
+
     for (let r = 0; r < active.matrix.length; r++) {
       for (let c = 0; c < active.matrix[r].length; c++) {
         if (!active.matrix[r][c]) continue;
@@ -1446,16 +1979,25 @@
     }
 
     const fullRowIndices = [];
+    const clearedRowColors = [];
     for (let r = 0; r < ROWS; r++) {
       if (board[r].every(cell => cell !== null)) {
         fullRowIndices.push(r);
+        clearedRowColors.push(board[r].map(cell => COLORS[cell] || '#ffffff'));
       }
     }
 
     const cleared = fullRowIndices.length;
+    const activeLvlMult = (gameMode === 'marathon') ? marathonLevel : currentLevel;
+
     if (cleared > 0) {
       flashRows = [...fullRowIndices];
       flashTimer = 95;
+      collapseThresholdRow = Math.max(...fullRowIndices);
+      collapseRowsCount = cleared;
+      collapseAnimTimer = COLLAPSE_ANIM_MS;
+
+      fullRowIndices.forEach((rIdx, idx) => spawnRowParticles(rIdx, clearedRowColors[idx]));
 
       for (let r = ROWS - 1; r >= 0; r--) {
         if (board[r].every(cell => cell !== null)) {
@@ -1467,15 +2009,40 @@
 
       comboCount++;
       linesCleared += cleared;
-      const basePts = [0, 100, 300, 500, 800][cleared] * currentLevel;
-      let bonus = 0;
-      let label = cleared === 4 ? '¡TETRIS!' : (cleared === 3 ? 'TRIPLE' : (cleared === 2 ? 'DOBLE' : ''));
-      let isB2BNow = false;
+      stats.totalLines += cleared;
+      if (comboCount > stats.maxCombo) stats.maxCombo = comboCount;
 
-      if (cleared === 4) {
+      let basePts = 0;
+      let label = '';
+      let isDifficultClear = false;
+
+      if (isTSpin) {
+        stats.tspins++;
+        isDifficultClear = true;
+        if (cleared === 1) { basePts = 800 * activeLvlMult; label = t('tspinSingle'); }
+        else if (cleared === 2) { basePts = 1200 * activeLvlMult; label = t('tspinDouble'); }
+        else if (cleared >= 3) { basePts = 1600 * activeLvlMult; label = t('tspinTriple'); }
+        triggerScreenShake(2.8, 70);
+      } else {
+        basePts = [0, 100, 300, 500, 800][cleared] * activeLvlMult;
+        if (cleared === 4) {
+          stats.tetrises++;
+          isDifficultClear = true;
+          label = '¡TETRIS!';
+          triggerScreenShake(2.5, 65);
+        } else if (cleared === 3) {
+          label = 'TRIPLE';
+        } else if (cleared === 2) {
+          label = 'DOBLE';
+        }
+      }
+
+      let bonus = 0;
+      let isB2BNow = false;
+      if (isDifficultClear) {
         if (backToBack) {
           bonus += Math.round(basePts * 0.5);
-          label = '¡B2B TETRIS!';
+          label = `🔥 B2B ${label}`;
           isB2BNow = true;
         }
         backToBack = true;
@@ -1483,34 +2050,71 @@
         backToBack = false;
       }
 
-      // Combo escalado por líneas limpiadas (Opción 1: 20 * cleared * min(combo, 6) * Nivel)
+      // Combo escalado ampliado hasta tope 10: (20 * cleared) * min(combo, 10) * Nivel
       if (comboCount > 0) {
-        bonus += (20 * cleared) * Math.min(comboCount, 6) * currentLevel;
+        bonus += (20 * cleared) * Math.min(comboCount, 10) * activeLvlMult;
         label += ` x${comboCount + 1}`;
+      }
+
+      // Verificación de All-Clear (Tablero Perfecto 100 % vacío)
+      const isBoardEmpty = board.every(row => row.every(cell => cell === null));
+      if (isBoardEmpty) {
+        stats.allClears++;
+        bonus += 1000 * activeLvlMult;
+        triggerScreenShake(3.2, 85);
+        addFloatingText(`${t('allClearTxt')} +${formatScore(1000 * activeLvlMult)}`);
+        SFX.allClear();
       }
 
       const gained = basePts + bonus;
       levelScore += gained;
       if (label) addFloatingText(`${label} +${formatScore(gained)}`);
-      SFX.clear(cleared, comboCount, isB2BNow);
 
-      if (levelCfg.type === 'doubles' && cleared >= 2) specialCount++;
-      if (levelCfg.type === 'tetris' && cleared === 4) specialCount++;
+      if (isTSpin) SFX.tspin();
+      else SFX.clear(cleared, comboCount, isB2BNow);
+
+      if (gameMode === 'campaign') {
+        if (levelCfg.type === 'doubles' && cleared >= 2) specialCount++;
+        if (levelCfg.type === 'tetris' && cleared === 4) specialCount++;
+      } else {
+        const newMarathonLvl = Math.floor(linesCleared / 10) + 1;
+        if (newMarathonLvl > marathonLevel) {
+          marathonLevel = newMarathonLvl;
+          levelCfg = getLevelConfig(marathonLevel);
+          SFX.win();
+        }
+      }
+      saveStats();
     } else {
       comboCount = -1;
+      if (isTSpin) {
+        stats.tspins++;
+        saveStats();
+        const tMiniPts = 100 * activeLvlMult;
+        levelScore += tMiniPts;
+        addFloatingText(`${t('tspinNone')} +${formatScore(tMiniPts)}`);
+        SFX.tspin();
+      }
     }
 
     updateDangerState();
 
-    const liveTotal = getDisplayedTotalScore();
-    if (liveTotal > highScore) {
-      highScore = liveTotal;
-      localStorage.setItem('tetris_max', highScore);
+    if (gameMode === 'marathon') {
+      if (levelScore > marathonMaxScore) {
+        marathonMaxScore = levelScore;
+        localStorage.setItem('tetris_marathon_max', marathonMaxScore);
+      }
+    } else {
+      const liveTotal = getDisplayedTotalScore();
+      if (liveTotal > highScore) {
+        highScore = liveTotal;
+        localStorage.setItem('tetris_max', highScore);
+      }
     }
 
     updateHUD();
 
-    if (checkLevelWin()) {
+    if (gameMode === 'campaign' && checkLevelWin()) {
       triggerWin();
       return;
     }
@@ -1519,6 +2123,10 @@
     spawnPiece(nextPieceType);
     nextPieceType = pullFromBag();
     updateSidePanels();
+
+    if (gameMode === 'marathon' && !gameOver) {
+      saveMarathonRun();
+    }
   }
 
   function checkLevelWin() {
@@ -1544,13 +2152,49 @@
     softDropTimer = 0;
     document.querySelectorAll('.ctrl-btn.pressed').forEach(b => b.classList.remove('pressed'));
   }
+  // === 10. FLUJO DE NIVELES, MARATÓN, MODALES PROPIOS Y ESTADÍSTICAS ===
+  function showCustomDialog({ title, descHtml, showInput = false, placeholder = '', codeText = '', showCancel = false, confirmLabel = null, cancelLabel = null, onConfirm = null }) {
+    const modal = document.getElementById('dialogModal');
+    document.getElementById('dialogTitle').textContent = title;
+    document.getElementById('dialogDesc').innerHTML = descHtml || '';
 
-  // === 10. FLUJO DE NIVELES ===
-  function startLevel(lvl) {
+    const inp = document.getElementById('dialogInput');
+    inp.style.display = showInput ? 'block' : 'none';
+    inp.value = '';
+    inp.placeholder = placeholder;
+
+    const codeBox = document.getElementById('dialogCodeBox');
+    codeBox.style.display = codeText ? 'block' : 'none';
+    codeBox.textContent = codeText;
+
+    const okBtn = document.getElementById('dialogConfirmBtn');
+    const cancelBtn = document.getElementById('dialogCancelBtn');
+    okBtn.textContent = confirmLabel || t('acceptBtn');
+    cancelBtn.textContent = cancelLabel || t('cancelBtn');
+    cancelBtn.style.display = showCancel ? 'block' : 'none';
+
+    okBtn.onclick = () => {
+      const val = inp.value;
+      modal.classList.remove('show');
+      if (onConfirm) onConfirm(val);
+    };
+    cancelBtn.onclick = () => {
+      modal.classList.remove('show');
+    };
+
+    modal.classList.add('show');
+    if (showInput) setTimeout(() => inp.focus(), 60);
+  }
+
+  function startLevel(lvl, restoreSnapshot = null) {
+    gameMode = 'campaign';
     currentLevel = lvl;
     levelScore = 0;
     localStorage.setItem('tetris_lvl', currentLevel);
     levelCfg = getLevelConfig(currentLevel);
+
+    stats.gamesPlayed++;
+    saveStats();
 
     resetInputFlags();
     board = createEmptyBoard();
@@ -1571,6 +2215,9 @@
     floatingTexts = [];
     flashRows = [];
     flashTimer = 0;
+    particles = [];
+    dropTrails = [];
+    collapseAnimTimer = 0;
 
     nextPieceType = pullFromBag();
     spawnPiece(pullFromBag());
@@ -1578,17 +2225,100 @@
     closeGameModal();
     applyLanguageUI();
     updateSidePanels();
+    syncAmbientMusic(false);
+  }
+
+  function startMarathon(snapshot = null) {
+    gameMode = 'marathon';
+    resetInputFlags();
+    floatingTexts = [];
+    flashRows = [];
+    flashTimer = 0;
+    particles = [];
+    dropTrails = [];
+    collapseAnimTimer = 0;
+    gameOver = false;
+
+    if (snapshot) {
+      board = snapshot.board.map(r => [...r]);
+      bag = Array.isArray(snapshot.bag) && snapshot.bag.length ? [...snapshot.bag] : [];
+      if (bag.length < 4) refillBag();
+      nextPieceType = snapshot.nextPieceType || pullFromBag();
+      holdPieceType = snapshot.holdPieceType || null;
+      holdUsed = !!snapshot.holdUsed;
+      linesCleared = snapshot.linesCleared || 0;
+      marathonLevel = snapshot.marathonLevel || (Math.floor(linesCleared / 10) + 1);
+      levelScore = snapshot.levelScore || 0;
+      comboCount = typeof snapshot.comboCount === 'number' ? snapshot.comboCount : -1;
+      backToBack = !!snapshot.backToBack;
+      levelCfg = getLevelConfig(marathonLevel);
+      spawnPiece(pullFromBag());
+    } else {
+      clearMarathonRun();
+      stats.gamesPlayed++;
+      saveStats();
+      marathonLevel = 1;
+      levelScore = 0;
+      linesCleared = 0;
+      specialCount = 0;
+      comboCount = -1;
+      backToBack = false;
+      levelCfg = getLevelConfig(1);
+      board = createEmptyBoard();
+      bag = [];
+      refillBag();
+      holdPieceType = null;
+      holdUsed = false;
+      nextPieceType = pullFromBag();
+      spawnPiece(pullFromBag());
+      saveMarathonRun();
+    }
+
+    paused = !unlocked;
+    updateDangerState();
+    closeGameModal();
+    applyLanguageUI();
+    updateSidePanels();
+    syncAmbientMusic(false);
+  }
+
+  function promptMarathonStart() {
+    const saved = getSavedMarathonRun();
+    if (saved) {
+      showCustomDialog({
+        title: t('resumeMarathonTitle'),
+        descHtml: t('resumeMarathonDesc')
+          .replace('{n}', saved.marathonLevel || 1)
+          .replace('{ls}', formatScore(saved.levelScore || 0)),
+        showCancel: true,
+        confirmLabel: t('resumeYesBtn'),
+        cancelLabel: t('resumeNoBtn'),
+        onConfirm: () => startMarathon(saved)
+      });
+      document.getElementById('dialogCancelBtn').onclick = () => {
+        document.getElementById('dialogModal').classList.remove('show');
+        startMarathon(null);
+      };
+    } else {
+      startMarathon(null);
+    }
   }
 
   function closeGameModal() {
     document.getElementById('gameModal').classList.remove('show');
     document.getElementById('levelGridWrap').classList.remove('open');
+    document.getElementById('modeSwitchWrap').style.display = 'none';
+    document.getElementById('modalStatsBtn').style.display = 'none';
     document.getElementById('pauseBtn').textContent = paused ? ICON_PLAY : ICON_PAUSE;
   }
 
   function triggerWin() {
     gameOver = true;
     resetInputFlags();
+    syncAmbientMusic(false);
+
+    stats.levelsCleared++;
+    saveStats();
 
     const prevBest = levelScores[currentLevel] || 0;
     if (levelScore > prevBest) {
@@ -1624,6 +2354,9 @@
     const btnSel = document.getElementById('modalSelectLvlBtn');
     const btnBkp = document.getElementById('modalBackupBtn');
 
+    document.getElementById('modeSwitchWrap').style.display = 'none';
+    document.getElementById('modalStatsBtn').style.display = 'none';
+
     btn1.textContent = t('nextLvlBtn').replace('{n}', currentLevel + 1);
     btn1.onclick = () => startLevel(currentLevel + 1);
 
@@ -1649,23 +2382,60 @@
   function triggerLose(reasonKey) {
     gameOver = true;
     resetInputFlags();
+    syncAmbientMusic(false);
     SFX.lose();
-    const modal = document.getElementById('gameModal');
-    document.getElementById('modalTitle').textContent = t('loseTitle');
-    document.getElementById('modalDesc').innerHTML = `${t(reasonKey)}<br>PTS: <b>${formatScore(getTotalBestScore())}</b>`;
 
+    const modal = document.getElementById('gameModal');
     const btn1 = document.getElementById('modalPrimaryBtn');
     const btn2 = document.getElementById('modalSecondaryBtn');
     const btnSel = document.getElementById('modalSelectLvlBtn');
     const btnBkp = document.getElementById('modalBackupBtn');
 
-    btn1.textContent = t('retryBtn').replace('{n}', currentLevel);
-    btn1.onclick = () => startLevel(currentLevel);
-
-    btn2.style.display = 'none';
-    btnSel.style.display = 'none';
+    document.getElementById('modeSwitchWrap').style.display = 'none';
+    document.getElementById('modalStatsBtn').style.display = 'none';
     document.getElementById('levelGridWrap').classList.remove('open');
-    btnBkp.style.display = 'none';
+
+    if (gameMode === 'marathon') {
+      clearMarathonRun();
+      if (levelScore > marathonMaxScore) {
+        marathonMaxScore = levelScore;
+        localStorage.setItem('tetris_marathon_max', marathonMaxScore);
+      }
+      document.getElementById('modalTitle').textContent = t('marathonOverTitle');
+      document.getElementById('modalDesc').innerHTML = t('marathonOverDesc')
+        .replace('{n}', marathonLevel)
+        .replace('{l}', linesCleared)
+        .replace('{ls}', formatScore(levelScore))
+        .replace('{mb}', formatScore(marathonMaxScore));
+
+      btn1.textContent = t('newMarathonBtn');
+      btn1.onclick = () => startMarathon(null);
+
+      btn2.style.display = 'block';
+      btn2.textContent = t('modeCampaign');
+      btn2.onclick = () => startLevel(currentLevel);
+
+      btnSel.style.display = 'none';
+      btnBkp.style.display = 'block';
+      btnBkp.textContent = t('copyBkpBtn');
+      btnBkp.onclick = () => {
+        const code = exportBackupCode();
+        navigator.clipboard?.writeText(code);
+        btnBkp.textContent = t('bkpCopied');
+        setTimeout(() => { btnBkp.textContent = t('copyBkpBtn'); }, 1800);
+      };
+    } else {
+      document.getElementById('modalTitle').textContent = t('loseTitle');
+      document.getElementById('modalDesc').innerHTML = `${t(reasonKey)}<br>PTS: <b>${formatScore(getTotalBestScore())}</b>`;
+
+      btn1.textContent = t('retryBtn').replace('{n}', currentLevel);
+      btn1.onclick = () => startLevel(currentLevel);
+
+      btn2.style.display = 'none';
+      btnSel.style.display = 'none';
+      btnBkp.style.display = 'none';
+    }
+
     modal.classList.add('show');
   }
 
@@ -1675,7 +2445,7 @@
     for (let lvl = 1; lvl <= maxUnlockedLevel; lvl++) {
       const tile = document.createElement('button');
       tile.type = 'button';
-      tile.className = 'lvl-tile' + (lvl === currentLevel ? ' active-lvl' : '');
+      tile.className = 'lvl-tile' + (lvl === currentLevel && gameMode === 'campaign' ? ' active-lvl' : '');
       const best = levelScores[lvl] || 0;
       tile.innerHTML = `<span class="lvl-tile-num">${t('lvlShort')} ${lvl}</span><span class="lvl-tile-best">${formatScore(best)}</span>`;
       tile.onclick = () => startLevel(lvl);
@@ -1683,21 +2453,55 @@
     }
   }
 
+  function openStatsModal() {
+    document.getElementById('statsTitle').textContent = t('statsTitle');
+    const items = [
+      { lbl: t('statGames'), val: formatScore(stats.gamesPlayed), cls: '' },
+      { lbl: t('statLevels'), val: formatScore(stats.levelsCleared), cls: '' },
+      { lbl: t('statLines'), val: formatScore(stats.totalLines), cls: '' },
+      { lbl: t('statTetrises'), val: formatScore(stats.tetrises), cls: 'gold' },
+      { lbl: t('statTspins'), val: formatScore(stats.tspins), cls: 'purple' },
+      { lbl: t('statAllClears'), val: formatScore(stats.allClears), cls: 'gold' },
+      { lbl: t('statMaxCombo'), val: stats.maxCombo > 0 ? `x${stats.maxCombo + 1}` : '0', cls: '' },
+      { lbl: t('statMarathon'), val: formatScore(marathonMaxScore), cls: 'gold' },
+      { lbl: t('statTime'), val: formatPlayTime(stats.playTimeSec), cls: '' }
+    ];
+    const grid = document.getElementById('statsGrid');
+    grid.innerHTML = items.map(it =>
+      `<div class="stat-card"><span class="stat-lbl">${it.lbl}</span><span class="stat-val ${it.cls}">${it.val}</span></div>`
+    ).join('');
+    document.getElementById('closeStatsBtn').textContent = t('closeBtn');
+    document.getElementById('statsModal').classList.add('show');
+  }
+
   function openPauseModal() {
     const modal = document.getElementById('gameModal');
-    const stageFull = `${levelCfg.stageNum} · ${t('stages')[levelCfg.stageIdx]}`;
-    const lvlBest = levelScores[currentLevel] || 0;
+    const modeWrap = document.getElementById('modeSwitchWrap');
+    const tabCamp = document.getElementById('tabCampaign');
+    const tabMar = document.getElementById('tabMarathon');
+
+    modeWrap.style.display = 'flex';
+    tabCamp.textContent = t('modeCampaign');
+    tabMar.textContent = t('modeMarathon');
+    tabCamp.classList.toggle('active', gameMode === 'campaign');
+    tabMar.classList.toggle('active', gameMode === 'marathon');
+
+    tabCamp.onclick = () => {
+      if (gameMode !== 'campaign') startLevel(currentLevel);
+    };
+    tabMar.onclick = () => {
+      if (gameMode !== 'marathon') {
+        closeGameModal();
+        promptMarathonStart();
+      }
+    };
 
     document.getElementById('modalTitle').textContent = t('pauseTitle');
-    document.getElementById('modalDesc').innerHTML = t('pauseDesc')
-      .replace('{s}', stageFull)
-      .replace('{n}', currentLevel)
-      .replace('{ls}', formatScore(levelScore))
-      .replace('{lb}', formatScore(lvlBest));
 
     const btn1 = document.getElementById('modalPrimaryBtn');
     const btn2 = document.getElementById('modalSecondaryBtn');
     const btnSel = document.getElementById('modalSelectLvlBtn');
+    const btnStats = document.getElementById('modalStatsBtn');
     const btnBkp = document.getElementById('modalBackupBtn');
     const gridWrap = document.getElementById('levelGridWrap');
 
@@ -1705,21 +2509,43 @@
     btn1.onclick = () => {
       paused = false;
       closeGameModal();
+      syncAmbientMusic(document.getElementById('boardWrap').classList.contains('danger-zone'));
     };
 
     btn2.style.display = 'block';
-    btn2.textContent = t('restartLvlBtn').replace('{n}', currentLevel);
-    btn2.onclick = () => startLevel(currentLevel);
+    if (gameMode === 'marathon') {
+      document.getElementById('modalDesc').innerHTML = t('pauseMarathonDesc')
+        .replace('{n}', marathonLevel)
+        .replace('{ls}', formatScore(levelScore))
+        .replace('{mb}', formatScore(marathonMaxScore));
+      btn2.textContent = t('restartMarathonBtn');
+      btn2.onclick = () => startMarathon(null);
+      btnSel.style.display = 'none';
+    } else {
+      const stageFull = `${levelCfg.stageNum} · ${t('stages')[levelCfg.stageIdx]}`;
+      const lvlBest = levelScores[currentLevel] || 0;
+      document.getElementById('modalDesc').innerHTML = t('pauseDesc')
+        .replace('{s}', stageFull)
+        .replace('{n}', currentLevel)
+        .replace('{ls}', formatScore(levelScore))
+        .replace('{lb}', formatScore(lvlBest));
+      btn2.textContent = t('restartLvlBtn').replace('{n}', currentLevel);
+      btn2.onclick = () => startLevel(currentLevel);
 
-    btnSel.style.display = 'block';
-    btnSel.textContent = t('selectLvlBtn');
-    document.getElementById('selectLvlHint').textContent = t('selectLvlHint');
+      btnSel.style.display = 'block';
+      btnSel.textContent = t('selectLvlBtn');
+      document.getElementById('selectLvlHint').textContent = t('selectLvlHint');
+      btnSel.onclick = () => {
+        renderUnlockedLevelGrid();
+        gridWrap.classList.toggle('open');
+      };
+    }
+
+    btnStats.style.display = 'block';
+    btnStats.textContent = t('statsBtn');
+    btnStats.onclick = openStatsModal;
+
     gridWrap.classList.remove('open');
-    btnSel.onclick = () => {
-      renderUnlockedLevelGrid();
-      gridWrap.classList.toggle('open');
-    };
-
     btnBkp.style.display = 'none';
     modal.classList.add('show');
   }
@@ -1738,16 +2564,34 @@
     document.getElementById('nextLabel').textContent = t('next');
     document.getElementById('holdLabel').textContent = t('hold');
     document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    const mBtn = document.getElementById('musicBtn');
+    mBtn.textContent = musicEnabled ? '🎵' : '🎶';
+    mBtn.classList.toggle('music-off', !musicEnabled);
+    refreshLockScreenState();
     if (levelCfg) updateHUD();
   }
 
   function updateHUD() {
+    document.getElementById('b2bBadge').classList.toggle('active', backToBack);
+
+    if (gameMode === 'marathon') {
+      document.getElementById('stageLabel').textContent = t('marathonStage');
+      document.getElementById('levelLabel').textContent = `${t('level')} ${marathonLevel}`;
+      document.getElementById('ptsLabel').innerHTML = `<span class="score-lbl">PTS:</span>${formatScore(levelScore)}`;
+      document.getElementById('maxLabel').innerHTML = `<span class="score-lbl">MAX:</span>${formatScore(marathonMaxScore)}`;
+      const linesInLevel = linesCleared % 10;
+      document.getElementById('goalText').textContent = t('marathonGoal')
+        .replace('{n}', marathonLevel)
+        .replace('{l}', linesCleared);
+      document.getElementById('goalBar').style.width = `${linesInLevel * 10}%`;
+      return;
+    }
+
     const stageName = t('stages')[levelCfg.stageIdx];
     document.getElementById('stageLabel').textContent = `${levelCfg.stageNum} · ${stageName}`;
     document.getElementById('levelLabel').textContent = `${t('level')} ${currentLevel}`;
     document.getElementById('ptsLabel').innerHTML = `<span class="score-lbl">PTS:</span>${formatScore(getDisplayedTotalScore())}`;
     document.getElementById('maxLabel').innerHTML = `<span class="score-lbl">MAX:</span>${formatScore(highScore)}`;
-    document.getElementById('b2bBadge').classList.toggle('active', backToBack);
 
     let goalStr = '';
     let pct = 0;
@@ -1809,14 +2653,22 @@
     }
   }
 
-  // === 12. RENDERIZADO A 60 FPS ===
+  // === 12. RENDERIZADO A 60 FPS (PARTÍCULAS, ESTELA, COLAPSO SUAVE Y SHAKE) ===
   function render() {
     const w = boardCanvas.clientWidth;
     const h = boardCanvas.clientHeight;
     const cellW = w / COLS;
     const cellH = h / ROWS;
 
-    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    if (shakeTimer > 0) {
+      const mag = (shakeTimer / 70) * shakeIntensity;
+      const sx = (Math.random() - 0.5) * mag * 2;
+      const sy = (Math.random() - 0.5) * mag * 2;
+      ctx.translate(sx, sy);
+    }
+
+    ctx.clearRect(-6, -6, w + 12, h + 12);
 
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
     ctx.lineWidth = 1;
@@ -1827,9 +2679,35 @@
       ctx.beginPath(); ctx.moveTo(0, r * cellH); ctx.lineTo(w, r * cellH); ctx.stroke();
     }
 
+    // Estelas luminosas de Hard Drop
+    for (let i = dropTrails.length - 1; i >= 0; i--) {
+      const tr = dropTrails[i];
+      const ratio = tr.life / tr.maxLife;
+      const tx = tr.minCol * cellW;
+      const tw = (tr.maxCol - tr.minCol) * cellW;
+      const ty = tr.startRow * cellH;
+      const th = Math.max(cellH, (tr.endRow - tr.startRow) * cellH);
+      const grad = ctx.createLinearGradient(0, ty, 0, ty + th);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      grad.addColorStop(1, tr.color);
+      ctx.save();
+      ctx.globalAlpha = ratio * 0.28;
+      ctx.fillStyle = grad;
+      ctx.fillRect(tx + 2, ty, tw - 4, th);
+      ctx.restore();
+    }
+
+    // Bloques fijados con transición suave de colapso de 80 ms
+    const dropOffsetRows = collapseAnimTimer > 0
+      ? (collapseAnimTimer / COLLAPSE_ANIM_MS) * collapseRowsCount
+      : 0;
+
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
-        if (board[r] && board[r][c]) drawBlock(c, r, cellW, cellH, COLORS[board[r][c]], false, 1);
+        if (board[r] && board[r][c]) {
+          const visualR = (dropOffsetRows > 0 && r <= collapseThresholdRow) ? (r - dropOffsetRows) : r;
+          drawBlock(c, visualR, cellW, cellH, COLORS[board[r][c]], false, 1);
+        }
       }
     }
 
@@ -1855,14 +2733,18 @@
         }
       }
 
+      // Líneas guía verticales reforzadas (16 % de opacidad máxima con degradado hacia la sombra)
       if (gy > active.y && minCol <= maxCol) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
-        ctx.lineWidth = 1;
         const leftX = minCol * cellW + 1;
         const rightX = (maxCol + 1) * cellW - 1;
         const startY = Math.max(0, (topRow + 1) * cellH);
         const endY = (gy + 1) * cellH;
+        const guideGrad = ctx.createLinearGradient(0, startY, 0, endY);
+        guideGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+        guideGrad.addColorStop(1, 'rgba(255, 255, 255, 0.04)');
+        ctx.strokeStyle = guideGrad;
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(leftX, startY); ctx.lineTo(leftX, endY);
         ctx.moveTo(rightX, startY); ctx.lineTo(rightX, endY);
@@ -1888,19 +2770,31 @@
       }
     }
 
+    // Partículas de fragmentación
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x * w - p.size / 2, p.y * h - p.size / 2, p.size, p.size);
+      ctx.restore();
+    }
+
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
       const ft = floatingTexts[i];
       ctx.save();
       ctx.globalAlpha = ft.alpha;
-      ctx.font = '800 16px sans-serif';
+      ctx.font = '800 15px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#fcc419';
       ctx.fillText(ft.text, w / 2, h * ft.y);
       ctx.restore();
       ft.y -= 0.0025;
-      ft.alpha -= 0.018;
+      ft.alpha -= 0.016;
       if (ft.alpha <= 0) floatingTexts.splice(i, 1);
     }
+
+    ctx.restore();
   }
 
   function drawBlock(c, r, cw, ch, color, isGhost, alphaMult = 1) {
@@ -1935,6 +2829,8 @@
 
   // === 13. BUCLE PRINCIPAL ===
   let lastTime = performance.now();
+  let statsTimeAcc = 0;
+
   function gameLoop(now) {
     const dt = Math.min(now - lastTime, 100);
     lastTime = now;
@@ -1943,9 +2839,37 @@
       flashTimer = Math.max(0, flashTimer - dt);
       if (flashTimer === 0) flashRows = [];
     }
+    if (collapseAnimTimer > 0) {
+      collapseAnimTimer = Math.max(0, collapseAnimTimer - dt);
+    }
+    if (shakeTimer > 0) {
+      shakeTimer = Math.max(0, shakeTimer - dt);
+    }
+
+    for (let i = dropTrails.length - 1; i >= 0; i--) {
+      dropTrails[i].life -= dt;
+      if (dropTrails[i].life <= 0) dropTrails.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * (dt / 16.67);
+      p.y += p.vy * (dt / 16.67);
+      p.vy += 0.00045 * (dt / 16.67);
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
 
     if (unlocked && !paused && !gameOver && active) {
-      if (levelCfg.type === 'timed') {
+      statsTimeAcc += dt;
+      if (statsTimeAcc >= 1000) {
+        const secs = Math.floor(statsTimeAcc / 1000);
+        statsTimeAcc -= secs * 1000;
+        stats.playTimeSec += secs;
+        saveStats();
+      }
+
+      if (gameMode === 'campaign' && levelCfg.type === 'timed') {
         remainingTime -= dt / 1000;
         if (remainingTime <= 0) {
           remainingTime = 0;
@@ -1973,6 +2897,7 @@
           softDropTimer -= 45;
           if (!collides(active.matrix, active.x, active.y + 1)) {
             active.y++;
+            lastActionWasRotate = false;
             levelScore += 1;
             dropAccumulator = 0;
             SFX.softDrop();
@@ -1985,6 +2910,7 @@
         dropAccumulator = 0;
         if (!collides(active.matrix, active.x, active.y + 1)) {
           active.y++;
+          lastActionWasRotate = false;
         }
       }
 
@@ -2024,6 +2950,7 @@
   bindHoldButton('btnRight', () => { moveDir = 1; dasTimer = 0; arrTimer = 0; tryMove(1); }, () => { if (moveDir === 1) moveDir = 0; });
   bindHoldButton('btnDown', () => { softDropActive = true; softDropTimer = 45; }, () => { softDropActive = false; });
   bindHoldButton('btnHard', () => hardDrop());
+  bindHoldButton('btnRotateLeft', () => tryRotate(-1));
   bindHoldButton('btnRotate', () => tryRotate(1));
   bindHoldButton('btnHold', () => useHold());
 
@@ -2062,11 +2989,25 @@
     if (soundEnabled) SFX.move();
   };
 
+  document.getElementById('musicBtn').onclick = () => {
+    musicEnabled = !musicEnabled;
+    localStorage.setItem('tetris_bgm', musicEnabled ? '1' : '0');
+    const mBtn = document.getElementById('musicBtn');
+    mBtn.textContent = musicEnabled ? '🎵' : '🎶';
+    mBtn.classList.toggle('music-off', !musicEnabled);
+    syncAmbientMusic(document.getElementById('boardWrap').classList.contains('danger-zone'));
+  };
+
+  document.getElementById('closeStatsBtn').onclick = () => {
+    document.getElementById('statsModal').classList.remove('show');
+  };
+
   function togglePause(showModal = true) {
     if (!unlocked || gameOver) return;
     resetInputFlags();
     paused = !paused;
     document.getElementById('pauseBtn').textContent = paused ? ICON_PLAY : ICON_PAUSE;
+    syncAmbientMusic(document.getElementById('boardWrap').classList.contains('danger-zone'));
     if (paused && showModal) {
       openPauseModal();
     } else if (!paused) {
@@ -2096,13 +3037,27 @@
   });
 
   document.getElementById('lockRestoreBtn').onclick = () => {
-    const code = prompt(t('bkpPrompt'));
-    if (!code) return;
-    if (importBackupCode(code)) {
-      alert(t('bkpLoaded').replace('{n}', currentLevel));
-    } else {
-      alert(t('bkpInvalid'));
-    }
+    showCustomDialog({
+      title: t('bkpPromptTitle'),
+      descHtml: t('bkpPromptDesc'),
+      showInput: true,
+      placeholder: 'BKP-...',
+      showCancel: true,
+      onConfirm: (code) => {
+        if (!code) return;
+        if (importBackupCode(code)) {
+          showCustomDialog({
+            title: t('bkpPromptTitle'),
+            descHtml: t('bkpLoaded').replace('{n}', currentLevel)
+          });
+        } else {
+          showCustomDialog({
+            title: t('bkpPromptTitle'),
+            descHtml: t('bkpInvalid')
+          });
+        }
+      }
+    });
   };
 
   // Disparador oculto de 7 toques en Etapa/Nivel (solo propietario)
@@ -2160,18 +3115,36 @@
   document.getElementById('exportBkpBtn').onclick = () => {
     const code = exportBackupCode();
     navigator.clipboard?.writeText(code);
-    alert(`${t('bkpCopied')}\n\n${code}`);
+    showCustomDialog({
+      title: t('bkpExportTitle'),
+      descHtml: `${t('bkpCopied')}<br>${t('bkpExportDesc')}`,
+      codeText: code
+    });
   };
   document.getElementById('importBkpBtn').onclick = () => {
-    const code = prompt(t('bkpPrompt'));
-    if (!code) return;
-    if (importBackupCode(code)) {
-      document.getElementById('adminModal').classList.remove('show');
-      startLevel(currentLevel);
-      alert(t('bkpLoaded').replace('{n}', currentLevel));
-    } else {
-      alert(t('bkpInvalid'));
-    }
+    showCustomDialog({
+      title: t('bkpPromptTitle'),
+      descHtml: t('bkpPromptDesc'),
+      showInput: true,
+      placeholder: 'BKP-...',
+      showCancel: true,
+      onConfirm: (code) => {
+        if (!code) return;
+        if (importBackupCode(code)) {
+          document.getElementById('adminModal').classList.remove('show');
+          startLevel(currentLevel);
+          showCustomDialog({
+            title: t('bkpPromptTitle'),
+            descHtml: t('bkpLoaded').replace('{n}', currentLevel)
+          });
+        } else {
+          showCustomDialog({
+            title: t('bkpPromptTitle'),
+            descHtml: t('bkpInvalid')
+          });
+        }
+      }
+    });
   };
   document.getElementById('jumpLvlBtn').onclick = () => {
     const num = parseInt(document.getElementById('jumpLvlInput').value, 10);
@@ -2185,19 +3158,33 @@
     }
   };
   document.getElementById('resetAllBtn').onclick = () => {
-    if (!confirm(t('resetConfirm1'))) return;
-    levelScores = {};
-    highScore = 0;
-    currentLevel = 1;
-    maxUnlockedLevel = 1;
-    localStorage.removeItem('tetris_pts');
-    localStorage.setItem('tetris_level_scores', JSON.stringify(levelScores));
-    localStorage.setItem('tetris_max', '0');
-    localStorage.setItem('tetris_lvl', '1');
-    localStorage.setItem('tetris_max_lvl', '1');
-    document.getElementById('adminModal').classList.remove('show');
-    startLevel(1);
-    alert(t('resetDone'));
+    showCustomDialog({
+      title: t('resetConfirmTitle'),
+      descHtml: t('resetConfirm1'),
+      showCancel: true,
+      onConfirm: () => {
+        levelScores = {};
+        stats = { ...DEFAULT_STATS };
+        highScore = 0;
+        marathonMaxScore = 0;
+        currentLevel = 1;
+        maxUnlockedLevel = 1;
+        clearMarathonRun();
+        localStorage.removeItem('tetris_pts');
+        localStorage.setItem('tetris_level_scores', JSON.stringify(levelScores));
+        saveStats();
+        localStorage.setItem('tetris_max', '0');
+        localStorage.setItem('tetris_marathon_max', '0');
+        localStorage.setItem('tetris_lvl', '1');
+        localStorage.setItem('tetris_max_lvl', '1');
+        document.getElementById('adminModal').classList.remove('show');
+        startLevel(1);
+        showCustomDialog({
+          title: t('resetConfirmTitle'),
+          descHtml: t('resetDone')
+        });
+      }
+    });
   };
   document.getElementById('closeAdminBtn').onclick = () => {
     document.getElementById('adminModal').classList.remove('show');
